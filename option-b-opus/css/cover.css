@@ -1,0 +1,59 @@
+/* The cover: one full-bleed map (js/cover.js) under small type and a compact key.
+   The key's swatches use the same mixes of the page tokens as the map, so both follow the figure / ground switch. */
+.cv {
+  --scrim: color-mix(in srgb, var(--bg) 96%, transparent);  /* 96% keeps the small grey type above 4.5:1 over the darkest wall */
+  position: relative; min-height: max(560px, 100svh); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 56px;
+  padding: calc(var(--bar) + 24px) var(--edge) clamp(18px, 3.4vh, 36px); overflow: clip; isolation: isolate;
+}
+.cv .cv-map { position: absolute; inset: 0; z-index: -2; pointer-events: none; }  /* not interactive: the page scrolls over it; outranks .maplibregl-map */
+.cv-map canvas { display: block; }
+.cv-text, .cv-key { position: relative; }
+/* a soft field of page color behind the type, so it reads over streets and buildings */
+.cv-text::before, .cv-key::before {
+  content: ''; position: absolute; inset: -6px; z-index: -1; background: var(--scrim); box-shadow: 0 0 72px 48px var(--scrim); pointer-events: none;
+  transition: background-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+
+.cv-text { max-width: clamp(600px, 36vw, 700px); }  /* room for the title in two lines at its largest size */
+.cv h1 { font-size: clamp(28px, 3.4vw, 54px); line-height: .98; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; max-width: 13em; margin: 14px 0 16px -.03em; }
+.cv-lede { max-width: 20.5em; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.45; }  /* about 46 characters of Overpass a line */
+.cv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+.cv-key { width: 340px; display: grid; gap: 16px; }
+.cv-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.cv-view { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+.cv-view button { padding: 7px 10px 6px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--mute); transition: background-color .3s, color .3s; }
+.cv-view button:hover { color: var(--fg); }
+.cv-view button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+html:not(.js) .cv-view, .cv-view[hidden] { display: none; }
+.cv-ramp { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; height: 7px; margin: 8px 0 16px; }
+.cv-ramp i:nth-of-type(1) { background: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+.cv-ramp i:nth-of-type(2) { background: var(--mute); }
+.cv-ramp i:nth-of-type(3) { background: var(--fg); }
+.cv-ramp i:nth-of-type(4) { background: var(--red); }
+.cv-ramp span { position: absolute; top: 11px; translate: -50% 0; color: var(--fg); }
+.cv-ramp span:nth-of-type(1) { left: 25%; }
+.cv-ramp span:nth-of-type(2) { left: 50%; }
+.cv-ramp span:nth-of-type(3) { left: 75%; }
+.cv-roads { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; }
+.cv-roads li { display: inline-flex; align-items: center; gap: 6px; }
+.cv-w { width: 14px; border-top: 1px solid; }
+.cv-w--freeway { border-top-width: 3px; border-color: color-mix(in srgb, var(--fg) 62%, var(--bg)); }
+.cv-w--arterial { border-top-width: 2px; border-color: color-mix(in srgb, var(--fg) 46%, var(--bg)); }
+.cv-w--collector { border-top-width: 1.5px; border-color: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+.cv-w--local { border-color: color-mix(in srgb, var(--fg) 26%, var(--bg)); }
+.cv-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.cv-facts dt { font: 800 20px/1 var(--font); letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.cv-facts dd { margin-top: 5px; font-size: 10px; text-wrap: balance; }
+.cv-credit { font-size: 10px; letter-spacing: .02em; text-transform: none; line-height: 1.45; }
+
+@media (max-width: 1000px) {
+  /* the text and the key stack at the bottom; the region keeps the top of the screen */
+  .cv { grid-template-columns: 1fr; align-content: end; padding-top: calc(var(--bar) + max(34svh, 200px)); }
+  .cv-text { max-width: none; }  /* its scrim spans the row, like the key's below it */
+  .cv-key { width: auto; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+  .cv-head, .cv-facts, .cv-credit { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) { .cv-key { grid-template-columns: 1fr; } }
+@media (pointer: coarse) { .cv-view button { min-height: 40px; } }
+@media print { .cv-map { display: none; } }

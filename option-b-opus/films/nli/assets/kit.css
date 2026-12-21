@@ -1,0 +1,62 @@
+/* ShareFlow AI film — shared look (SPEC.md LOOK line). Link from every scene: <link rel="stylesheet" href="assets/kit.css">
+   Put class="sf" on ONE full-bleed child of the scene root (the "stage"); the root itself is styled as #root in the scene file. */
+.sf {
+  position: absolute; inset: 0;
+  --g: var(--color-ground, #F5F7F6); --ink: var(--color-ink, #0B1F17); --ink2: #3C5248; --hair: rgba(11, 31, 23, .14);
+  --acc: var(--color-accent, #0E8F5B); --lime: var(--color-lime, #C8F36A);
+  --r0: #79ACA0; --r1: #B8DB70; --r2: #E9CF68; --r3: #ED985A; --r4: #ED6075;
+  font-family: Inter, sans-serif; color: var(--ink); background: var(--g); overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.sf.sf-clear { background: transparent; }                 /* an overlay stage (the chrome) */
+.sf.sf-dark { background: #0B1F17; color: #F5F7F6; }        /* the opening loader only */
+.sf * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* a captured plate or sequence from the product, full frame */
+.sf-plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+/* white veil behind the headline column so the map stays visible but the type reads */
+.sf-veil { position: absolute; left: 0; top: 0; width: 46%; height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.88) 58%, rgba(255,255,255,0) 100%); }
+
+/* headline: two lines at most, each line rises through its own mask (.ln > span is what moves) */
+.sf-hl { position: absolute; left: 96px; top: 170px; font: 700 96px/1.02 Inter, sans-serif; letter-spacing: -.035em; color: var(--ink); white-space: nowrap; }
+.sf-hl .ln { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.sf-hl .ln > span { display: inline-block; }
+.sf-hl .acc { color: var(--acc); }
+.sf-sub { position: absolute; left: 100px; top: 404px; font: 500 30px/1.3 Inter, sans-serif; letter-spacing: -.01em; color: var(--ink2); white-space: nowrap; }
+.sf-sub b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* chips and pills */
+.sf-chip { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 999px;
+  border: 2px solid var(--hair); background: #fff; font: 600 24px/1 Inter, sans-serif; color: var(--ink); white-space: nowrap; }
+.sf-chip.on { background: var(--lime); border-color: var(--ink); }
+.sf-chip.ok::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--acc)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.3L16 8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat; }
+
+/* cards */
+.sf-card { position: absolute; background: #fff; border: 2px solid var(--hair); border-radius: 28px;
+  box-shadow: 0 18px 44px rgba(11, 31, 23, .10); padding: 28px 32px; }
+.sf-card .ttl { font: 700 30px/1.15 Inter, sans-serif; letter-spacing: -.02em; }
+.sf-card .lab { font: 500 24px/1.25 Inter, sans-serif; color: var(--ink2); }
+.sf-card .num { font: 700 72px/1 Inter, sans-serif; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.sf-card .num.big { font-size: 104px; }
+.sf-card .num small { font: 600 30px/1 Inter, sans-serif; letter-spacing: -.01em; color: var(--ink2); margin-left: 6px; }
+.sf-card .rule { height: 2px; background: var(--hair); margin: 22px 0; }
+.sf-bar { height: 14px; border-radius: 7px; background: rgba(11, 31, 23, .08); overflow: hidden; }
+.sf-bar > i { display: block; height: 100%; width: 100%; border-radius: 7px; background: var(--ink); transform-origin: 0 50%; }
+.sf-bar > i.lime { background: var(--lime); } .sf-bar > i.acc { background: var(--acc); } .sf-bar > i.red { background: var(--r4); }
+
+/* map labels and dimension markers */
+.sf-tag { position: absolute; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: 999px;
+  background: #fff; border: 2px solid var(--ink); font: 600 24px/1 Inter, sans-serif; white-space: nowrap; box-shadow: 0 8px 20px rgba(11,31,23,.10); }
+.sf-tag em { font-style: normal; color: var(--acc); font-weight: 700; font-variant-numeric: tabular-nums; }
+.sf-ring { position: absolute; border-radius: 50%; border: 3px solid var(--ink); }
+.sf-ring.dash { border-style: dashed; border-color: rgba(11, 31, 23, .45); }
+
+/* cursor: the arrow's tip is the element's top-left corner */
+.sf-cursor { position: absolute; width: 56px; height: 56px; background: url("cursor.svg") left top/contain no-repeat; filter: drop-shadow(0 6px 10px rgba(11,31,23,.28)); }
+
+/* the brand lockup pieces (opening loader, end card) */
+.sf-badge { position: absolute; width: 104px; height: 104px; border-radius: 24px; background: var(--lime); overflow: hidden; }
+.sf-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }

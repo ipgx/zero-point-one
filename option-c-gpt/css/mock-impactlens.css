@@ -1,0 +1,162 @@
+/* ImpactLens mimic. Colors and card from the deck mock-up (brief section 4); the mimic keeps them in both page modes.
+   Sizes are in em under a root set in cqw, so the picture scales as one piece; the stage is the size container. */
+[data-mock="impactlens"] .il {
+  --pu: #6B4A9E; --pu2: #9C84C4; --pu3: #CBBDE3; --tint: #ECE6F4; --ink: #18202B; --body: #4A5361; --foot: #6A7280; --line: #D9D6CE;
+  --sm: .72em; --ease: cubic-bezier(.2, .7, .2, 1);
+  position: absolute; inset: 0; font: 1.75cqw/1.3 system-ui, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--ink); background: #F7F6F2;
+  font-variant-numeric: tabular-nums; overflow: hidden;
+}
+[data-mock="impactlens"] :where(p) { margin: 0; }
+
+/* chrome: concept pill, illustrative tag, footnote */
+[data-mock="impactlens"] .il-top { position: absolute; top: 1.2em; left: 2.2em; right: 2.2em; display: flex; justify-content: space-between; align-items: center; }
+[data-mock="impactlens"] .il-pill { font-size: var(--sm); font-weight: 600; color: var(--pu); background: var(--tint); border-radius: 2em; padding: .3em .9em; }
+[data-mock="impactlens"] .il-tag { font-size: var(--sm); font-weight: 700; color: var(--pu); border: .1em solid var(--pu); border-radius: .3em; padding: .2em .6em; }
+[data-mock="impactlens"] .il-fn { position: absolute; right: 2.2em; bottom: .7em; font-size: var(--sm); color: var(--foot); }
+
+/* left column: the three inputs, then the readers */
+[data-mock="impactlens"] .il-side { position: absolute; z-index: 2; left: 2.2em; top: 4.2em; width: 20em; bottom: 2.2em; transition: opacity .5s; }
+[data-mock="impactlens"] .il-kicker { font-size: .78em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5F6875; margin-bottom: .8em; }
+[data-mock="impactlens"] .il-inputs { list-style: none; margin: 0; padding: 0; border-top: .06em solid var(--line); }
+[data-mock="impactlens"] .il-in { display: grid; grid-template-columns: 2em 1fr; gap: .6em; padding: .7em .7em; border-bottom: .06em solid var(--line); opacity: .5; transition: opacity .4s, background-color .4s; }
+[data-mock="impactlens"] .il-in.is-on { opacity: 1; background: var(--tint); }
+[data-mock="impactlens"] .il-in.is-done { opacity: 1; }
+[data-mock="impactlens"] .il-n { font-size: 1.55em; line-height: 1; font-weight: 700; color: var(--pu); }
+[data-mock="impactlens"] .il-in b { display: block; font-size: 1.05em; }
+[data-mock="impactlens"] .il-in.is-done b::after { content: '\2713  in the report'; margin-left: .6em; font-size: var(--sm); font-weight: 600; color: var(--pu); }
+[data-mock="impactlens"] .il-desc { display: block; font-size: .85em; color: var(--body); }
+[data-mock="impactlens"] .il-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+[data-mock="impactlens"] .il-in.is-on .il-more { grid-template-rows: 1fr; }
+[data-mock="impactlens"] .il-more > div { overflow: hidden; }
+[data-mock="impactlens"] .il-row { display: flex; gap: .9em; font-size: var(--sm); color: var(--body); padding-top: .25em; opacity: 0; transform: translateX(-.5em); transition: opacity .3s, transform .3s var(--ease); }
+[data-mock="impactlens"] .il-row:first-child { margin-top: .5em; }
+[data-mock="impactlens"] .il-row span:first-child { min-width: 6.2em; color: var(--ink); font-weight: 600; }
+[data-mock="impactlens"] .il-row:nth-child(2) { transition-delay: .1s; }
+[data-mock="impactlens"] .il-row:nth-child(3) { transition-delay: .2s; }
+[data-mock="impactlens"] .il-row:nth-child(4) { transition-delay: .3s; }
+[data-mock="impactlens"] .il-row:nth-child(5) { transition-delay: .4s; }
+[data-mock="impactlens"].step-in .il-in.is-on .il-row { opacity: 1; transform: none; }
+[data-mock="impactlens"] .il-readers { margin-top: 1.6em; opacity: 0; transition: opacity .4s; }
+[data-mock="impactlens"][data-scene="3"] .il-readers { opacity: 1; }
+[data-mock="impactlens"][data-scene="4"] .il-side { opacity: 0; }
+[data-mock="impactlens"] .il-chips { display: flex; flex-wrap: wrap; gap: .5em; }
+[data-mock="impactlens"] .il-chips span { font-size: .85em; font-weight: 600; background: #FDFCFA; border: .08em solid var(--pu3); color: var(--ink); border-radius: 2em; padding: .35em .9em;
+  opacity: 0; transform: scale(.6); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+[data-mock="impactlens"] .il-chips span:nth-child(2) { transition-delay: .2s; }
+[data-mock="impactlens"] .il-chips span:nth-child(3) { transition-delay: .4s; }
+[data-mock="impactlens"].step-readers .il-chips span { opacity: 1; transform: none; }
+[data-mock="impactlens"] .il-cap { font-size: 1.2em; font-weight: 700; margin-top: .8em; min-height: 1.3em; }
+[data-mock="impactlens"] .il-same { position: absolute; left: 1.4em; bottom: 2.4em; font-size: 1.6em; line-height: 1.15; font-weight: 700; opacity: 0; transition: opacity .5s; }
+[data-mock="impactlens"].step-same .il-same { opacity: 1; }
+
+/* the report card (deck anatomy, with labels and delay / v/c added as the brief proposes) */
+[data-mock="impactlens"] .il-desk { position: absolute; right: 2.2em; top: 3.8em; width: 29.5em; bottom: 2.2em; }
+[data-mock="impactlens"] .il-card { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: .85em; padding: 1.4em 1.7em 1.5em;
+  background: #FDFCFA; border: .06em solid #DCD9D1; border-radius: .65em; box-shadow: 0 .7em 1.8em rgba(24, 32, 43, .10);
+  transform-origin: right top; transition: transform .6s var(--ease), box-shadow .6s, border-radius .6s, opacity .5s; }
+[data-mock="impactlens"] .il-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .22em solid var(--pu); padding-bottom: .55em; }
+[data-mock="impactlens"] .il-head b { font-size: 1.45em; }
+[data-mock="impactlens"] .il-head span { font-size: 1.3em; font-weight: 600; color: var(--pu); }
+[data-mock="impactlens"] .il-study { font-size: var(--sm); color: var(--foot); margin-top: -.3em; }
+[data-mock="impactlens"] .il-label { font-size: .78em; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5F6875; }
+[data-mock="impactlens"] .il-bars { display: grid; gap: .45em; margin-top: -.3em; }
+[data-mock="impactlens"] .il-bar { display: grid; grid-template-columns: 4.6em 1fr 2em; gap: .5em; align-items: center; }
+[data-mock="impactlens"] .il-bar span { font-size: var(--sm); color: var(--body); white-space: nowrap; }
+[data-mock="impactlens"] .il-bar i { position: relative; display: block; height: 1.25em; width: var(--w); border-radius: .22em; background: var(--pu2);
+  transition: width .7s var(--ease) calc(var(--k) * 120ms); }
+[data-mock="impactlens"] .il-bar:first-child i { background: var(--pu); }
+[data-mock="impactlens"] .il-bar:last-child i { background: var(--pu3); }
+[data-mock="impactlens"] .il-bar em { position: absolute; right: .6em; top: 50%; transform: translateY(-50%); font-size: var(--sm); font-style: normal; font-weight: 600; color: #F7F6F2; white-space: nowrap; transition: opacity .5s; }
+[data-mock="impactlens"] .il-bar b { font-size: .85em; text-align: right; transition: opacity .3s calc(var(--k) * 120ms); }
+[data-mock="impactlens"] .il-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5em; margin-top: -.3em; }
+[data-mock="impactlens"] .il-tile b { display: block; font-size: 1.25em; text-align: center; padding: .4em 0; border-radius: .3em; background: var(--tint);
+  transition: opacity .4s calc(var(--k) * 120ms), transform .5s var(--ease) calc(var(--k) * 120ms), box-shadow .5s; }
+[data-mock="impactlens"] .il-mid b { background: var(--pu3); }
+[data-mock="impactlens"] .il-hi b { background: var(--pu); color: #F7F6F2; }
+[data-mock="impactlens"] .il-tile small { display: block; text-align: center; font-size: var(--sm); color: var(--body); margin-top: .3em; transition: opacity .4s calc(var(--k) * 120ms); }
+[data-mock="impactlens"] .il-tile .il-d { margin-top: .05em; color: var(--foot); white-space: nowrap; }
+[data-mock="impactlens"] .il-foot { display: grid; margin-top: .2em; }
+[data-mock="impactlens"] .il-btn, [data-mock="impactlens"] .il-note { grid-area: 1 / 1; transition: opacity .4s; }
+[data-mock="impactlens"] .il-btn { position: relative; justify-self: start; font-size: .85em; font-weight: 600; color: #F7F6F2; background: var(--ink); border-radius: 2em; padding: .65em 1.5em; }
+[data-mock="impactlens"] .il-note { align-self: center; font-size: var(--sm); color: var(--foot); opacity: 0; }
+[data-mock="impactlens"] .il-pdf { position: absolute; top: -.75em; right: 1.5em; font-size: var(--sm); font-weight: 700; letter-spacing: .05em; color: #F7F6F2; background: var(--pu);
+  border-radius: .3em; padding: .25em .6em; opacity: 0; transition: opacity .4s .2s; }
+[data-mock="impactlens"] .il-cursor { position: absolute; left: 62%; top: 52%; width: 1.25em; opacity: 0; transform: translate(7em, 5em); transition: transform .9s var(--ease), opacity .3s; }
+
+/* hidden at the start of the loop: only the front card is built step by step */
+[data-mock="impactlens"] .il-front .il-bar i { width: 0; }
+[data-mock="impactlens"] .il-front .il-bar b,
+[data-mock="impactlens"] .il-bar em,   /* back sheets too: their chip would show cut off behind the next sheet */
+[data-mock="impactlens"] .il-front .il-tile small { opacity: 0; }
+[data-mock="impactlens"] .il-front .il-tile b { opacity: 0; transform: perspective(12em) rotateX(90deg); }
+/* empty tile slots, so the resting picture (end of scene 1) reads as still to come, not unfinished */
+[data-mock="impactlens"] .il-front .il-tile { position: relative; }
+[data-mock="impactlens"] .il-front .il-tile::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2.625em; box-sizing: border-box;
+  border: .08em dashed var(--pu3); border-radius: .3em; transition: opacity .3s; }
+/* 1 segments */
+[data-mock="impactlens"].step-bars .il-front .il-bar i, [data-mock="impactlens"].has-bars .il-front .il-bar i { width: var(--w); }
+[data-mock="impactlens"].step-bars .il-front .il-bar b, [data-mock="impactlens"].has-bars .il-front .il-bar b,
+[data-mock="impactlens"].step-share .il-front .il-bar em, [data-mock="impactlens"].has-bars .il-front .il-bar em { opacity: 1; }
+/* 2 intersections */
+[data-mock="impactlens"].step-tiles .il-front .il-tile b, [data-mock="impactlens"].has-tiles .il-front .il-tile b { opacity: 1; transform: none; }
+[data-mock="impactlens"].step-tiles .il-front .il-tile::before, [data-mock="impactlens"].has-tiles .il-front .il-tile::before { opacity: 0; }
+[data-mock="impactlens"].step-tiles .il-front .il-tile small:not(.il-d), [data-mock="impactlens"].has-tiles .il-front .il-tile small,
+[data-mock="impactlens"].step-delay .il-front .il-tile .il-d { opacity: 1; }
+[data-mock="impactlens"].step-pulse .il-front .il-hi b { box-shadow: 0 0 0 .3em rgba(107, 74, 158, .25); animation: il-pulse .9s var(--ease); }
+@keyframes il-pulse { 50% { transform: scale(1.1); } }
+/* 3 one click: cursor, press, the card becomes a one-page sheet */
+[data-mock="impactlens"].step-cursor .il-cursor { opacity: 1; transform: none; }
+[data-mock="impactlens"].step-click .il-front .il-btn { animation: il-press .35s; }
+@keyframes il-press { 50% { transform: scale(.94); } }
+[data-mock="impactlens"].step-sheet .il-front, [data-mock="impactlens"].has-sheet .il-front { transform: translateY(.4em); border-radius: .2em; box-shadow: 0 1.1em 2.4em rgba(24, 32, 43, .16); }
+[data-mock="impactlens"] .il-back .il-btn,
+[data-mock="impactlens"].step-sheet .il-front .il-btn, [data-mock="impactlens"].has-sheet .il-front .il-btn { opacity: 0; }
+[data-mock="impactlens"] .il-back .il-note,
+[data-mock="impactlens"].step-sheet .il-front .il-note, [data-mock="impactlens"].has-sheet .il-front .il-note,
+[data-mock="impactlens"].step-sheet .il-front .il-pdf, [data-mock="impactlens"].has-sheet .il-front .il-pdf { opacity: 1; }
+/* 5 same format: two more studies slide in behind */
+[data-mock="impactlens"] .il-back { opacity: 0; border-radius: .2em; }
+[data-mock="impactlens"].step-stack .il-back { opacity: 1; }
+/* fanned at .87 so the smallest text stays near 12 px on a 1100 px stage */
+[data-mock="impactlens"].step-stack .il-front { transform: scale(.87); }
+[data-mock="impactlens"].step-stack .il-b1 { transform: translate(-13em, 0) scale(.87); }
+[data-mock="impactlens"].step-stack .il-b2 { transform: translate(-26em, 0) scale(.87); transition-delay: .25s; }
+
+/* middle stage (the page gives ~900 px at 1440, ~635 px at 1024): small type a step larger, 10 px at 635, 14 px at 900 */
+@container (max-width: 1000px) {
+  [data-mock="impactlens"] .il { --sm: .9em; }
+  [data-mock="impactlens"] :is(.il-kicker, .il-label, .il-desc, .il-chips span, .il-bar b, .il-btn) { font-size: var(--sm); }
+}
+
+/* narrow stage (phones): inputs become a strip, readers and the closing line sit in a panel over the foot of the card */
+@container (max-width: 520px) {
+  [data-mock="impactlens"] .il { font-size: 3.45cqw; --sm: .9em; }   /* a 390 px phone gives a ~343 px stage: small text .9em, about 10.6 px */
+  [data-mock="impactlens"] .il-top { top: .8em; left: 1em; right: 1em; }
+  [data-mock="impactlens"][data-scene="3"] .il-tile small { visibility: hidden; }  /* the readers panel would cut these labels in half */
+  [data-mock="impactlens"] .il-fn { right: 1em; bottom: .25em; }
+  [data-mock="impactlens"] .il-side > .il-kicker,
+  [data-mock="impactlens"] .il-desc,
+  [data-mock="impactlens"] .il-more { display: none; }
+  [data-mock="impactlens"] .il-side { left: 1em; right: 1em; width: auto; top: 3em; bottom: 1.6em; }   /* panels end above the footnote */
+  [data-mock="impactlens"] .il-inputs { display: flex; gap: .3em; border: 0; }
+  [data-mock="impactlens"] .il-in { flex: 1; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: .35em; padding: .35em .3em; border: 0; border-radius: .4em; }
+  [data-mock="impactlens"] .il-n { font-size: 1.1em; }
+  [data-mock="impactlens"] .il-in b { font-size: .9em; }
+  [data-mock="impactlens"] .il-in.is-done b::after { content: '\2713'; margin-left: .3em; font-size: 1em; }
+  [data-mock="impactlens"] .il-readers,
+  [data-mock="impactlens"] .il-same { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; top: auto; width: auto; margin: 0;
+    background: #FDFCFA; border: .06em solid #DCD9D1; border-radius: .6em; box-shadow: 0 -.4em 1.4em rgba(24, 32, 43, .14); padding: .9em 1em; }
+  [data-mock="impactlens"] .il-same { left: .8em; right: .8em; bottom: 1.28em; font-size: 1.25em; text-align: center; }
+  [data-mock="impactlens"] .il-desk { left: 1em; right: 1em; width: auto; top: 6em; bottom: 1em; }
+  [data-mock="impactlens"] .il-card { padding: 1.1em 1.1em 1.2em; gap: .75em; }
+  [data-mock="impactlens"] .il-bar { grid-template-columns: 4.8em 1fr 1.8em; }
+  [data-mock="impactlens"] .il-tiles { gap: .3em; }
+  [data-mock="impactlens"] .il-tile .il-d { white-space: normal; }
+  [data-mock="impactlens"].step-stack .il-front { transform: translateY(.4em); }
+  [data-mock="impactlens"] .il-back > :not(.il-study) { visibility: hidden; }   /* only the sheet edges and their study names peek out here */
+  [data-mock="impactlens"] .il-back > .il-study { position: absolute; top: .3em; left: 1.1em; margin: 0; }
+  [data-mock="impactlens"] .il-b1 { left: .5em; right: .5em; }   /* narrower, not scaled, so the study names stay full size */
+  [data-mock="impactlens"] .il-b2 { left: 1em; right: 1em; }
+  [data-mock="impactlens"].step-stack .il-b1 { transform: translateY(-1.5em); }
+  [data-mock="impactlens"].step-stack .il-b2 { transform: translateY(-3em); }
+}

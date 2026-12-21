@@ -1,0 +1,64 @@
+<!-- Persistent chrome over the scenes: the context pill (top-left, carries "Illustrative data"), the chapter bar (bottom-left),
+     and the deck's footnote while the report is on screen (bottom-right). SPEC.md LOOK. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #chrome-ctx { position: absolute; left: 96px; top: 62px; }
+    #chrome-ctx .sf-chip { height: 54px; font-size: 24px; border-color: var(--ink); padding: 0 22px 0 18px; }
+    #chrome-ctx .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); flex: none; }
+    #chrome-bar { position: absolute; left: 96px; top: 958px; display: flex; align-items: center; gap: 2px; height: 60px; padding: 0 6px;
+      border-radius: 999px; background: #fff; border: 2px solid var(--ink); box-shadow: 0 10px 26px rgba(24, 32, 43, .10); }
+    #chrome-bar .ch { position: relative; height: 46px; padding: 0 18px; display: flex; align-items: center; font: 600 24px/1 Inter, sans-serif;
+      color: var(--ink2); white-space: nowrap; letter-spacing: -.01em; }
+    #chrome-bar .ch .fill { position: absolute; inset: 0; border-radius: 999px; background: var(--fill); border: 2px solid var(--ink); }
+    #chrome-bar .ch span { position: relative; }
+    #chrome-note { position: absolute; right: 96px; top: 973px; font: 500 24px/30px Inter, sans-serif; color: #6A7280; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="chrome" data-width="1920" data-height="1080">
+   <div class="sf sf-clear" id="chrome-stage">
+    <div id="chrome-ctx" class="clip" data-start="3.4" data-duration="40.6" data-track-index="0">
+      <div class="sf-chip" id="chrome-ctx-in"><i class="dot"></i>ImpactLens · Concept · Illustrative data</div>
+    </div>
+    <div id="chrome-barwrap" class="clip" data-start="3.4" data-duration="40.6" data-track-index="1">
+      <div id="chrome-bar">
+        <div class="ch" id="ch0"><i class="fill"></i><span>Problem</span></div>
+        <div class="ch" id="ch1"><i class="fill"></i><span>Segments</span></div>
+        <div class="ch" id="ch2"><i class="fill"></i><span>Intersections</span></div>
+        <div class="ch" id="ch3"><i class="fill"></i><span>Report</span></div>
+        <div class="ch" id="ch4"><i class="fill"></i><span>Readers</span></div>
+      </div>
+    </div>
+    <div id="chrome-notewrap" class="clip" data-start="24" data-duration="20" data-track-index="2">
+      <div id="chrome-note">Report layout is illustrative</div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const IN = 3.4;                              // the opening window has opened: the chrome arrives
+      const starts = [IN, 8, 16, 24, 34];          // when each chapter becomes active (seconds)
+      const OUT = 43.4;                            // the chapter bar leaves with the last scene, before the end card
+      tl.fromTo("#chrome-ctx-in", { scale: 0.86, y: -24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.6)" }, IN);
+      tl.fromTo("#chrome-bar", { scale: 0.9, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.4)" }, IN + 3 * F);
+      tl.fromTo("#chrome-note", { opacity: 0 }, { opacity: 1, duration: 10 * F, ease: "power2.out" }, 24.2);
+      for (let i = 0; i < starts.length; i++) {
+        const fill = `#ch${i} .fill`, label = `#ch${i} span`;
+        tl.set(fill, { opacity: 0, scale: 0.6 }, 0);
+        tl.fromTo(fill, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 10 * F, ease: "back.out(1.8)" }, starts[i] + (i ? 0 : 6 * F));
+        tl.fromTo(label, { color: "#4A5361" }, { color: "#18202B", duration: 6 * F, ease: "power2.out" }, starts[i] + (i ? 0 : 6 * F));
+        if (i < starts.length - 1) {
+          tl.to(fill, { opacity: 0, scale: 0.8, duration: 6 * F, ease: "power2.in" }, starts[i + 1] - 2 * F);
+          tl.to(label, { color: "#4A5361", duration: 6 * F, ease: "power2.in" }, starts[i + 1] - 2 * F);
+        }
+      }
+      // the pill ("Illustrative data") and the footnote stay to the 44 s hard cut: the sheets and their numbers are on screen until then
+      tl.to("#chrome-bar", { opacity: 0, y: 20, duration: 8 * F, ease: "power2.in" }, OUT);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["chrome"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

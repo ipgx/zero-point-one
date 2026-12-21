@@ -1,0 +1,144 @@
+{
+ "files": {
+  "_note": "peak = seconds from file start to its loudest point, end = where the sound has died (start of trailing silence), mediaStart = leading part skipped. Measured with `plugin-cli.mjs audio <file> --json` (moments.peak, silence) and ffmpeg silencedetect. click/click-soft and whoosh/whoosh-short are byte-identical files. Copied from the ShareFlow AI film (sound/cues.json) with the same sfx files.",
+  "pop": {
+   "src": "assets/sfx/pop.mp3",
+   "peak": 0.12,
+   "end": 0.27,
+   "truePeakDb": -3.2
+  },
+  "click": {
+   "src": "assets/sfx/click.mp3",
+   "peak": 0.073,
+   "end": 0.2,
+   "truePeakDb": -4.7
+  },
+  "click-soft": {
+   "src": "assets/sfx/click-soft.mp3",
+   "peak": 0.073,
+   "end": 0.2,
+   "truePeakDb": -4.7
+  },
+  "key-press": {
+   "src": "assets/sfx/key-press.mp3",
+   "peak": 0.076,
+   "end": 0.15,
+   "truePeakDb": -5.6
+  },
+  "typing": {
+   "src": "assets/sfx/typing.mp3",
+   "peak": 0.457,
+   "end": 1.495,
+   "mediaStart": 0.43,
+   "truePeakDb": -9.0,
+   "_why": "first key at 0.454 after 0.436 s of silence; aligned on that first key"
+  },
+  "whoosh": {
+   "src": "assets/sfx/whoosh.mp3",
+   "peak": 0.162,
+   "end": 0.376,
+   "truePeakDb": -2.0
+  },
+  "whoosh-short": {
+   "src": "assets/sfx/whoosh-short.mp3",
+   "peak": 0.162,
+   "end": 0.376,
+   "truePeakDb": -2.0
+  },
+  "whoosh-cinematic": {
+   "src": "assets/sfx/whoosh-cinematic.mp3",
+   "peak": 2.503,
+   "end": 3.3,
+   "mediaStart": 2.0,
+   "fadeOut": 0.5,
+   "truePeakDb": 0.2
+  },
+  "riser": {
+   "src": "assets/sfx/riser.mp3",
+   "peak": 3.472,
+   "end": 4.25,
+   "fadeIn": 0.2,
+   "fadeOut": 0.05,
+   "truePeakDb": 0.8,
+   "_why": "not peak-at-end as the manifest says: builds 1.36-2.6 s, plateau -3 dB to 4.15 s, then silence; loudest point 3.472"
+  },
+  "impact-bass-1": {
+   "src": "assets/sfx/impact-bass-1.mp3",
+   "peak": 0.073,
+   "end": 2.07,
+   "truePeakDb": -0.4
+  },
+  "impact-bass-2": {
+   "src": "assets/sfx/impact-bass-2.mp3",
+   "peak": 1.986,
+   "end": 2.584,
+   "truePeakDb": 0.0,
+   "_why": "unused: loud (-2 dB) for 2 s before its hit, would sound with no cause on screen"
+  }
+ },
+ "types": {
+  "_note": "takes rotate by the cue's count within its type; gain is multiplied by vary[count % 3] so repeats are not identical",
+  "vary": [
+   1.0,
+   0.92,
+   0.96
+  ],
+  "pop": {
+   "takes": [
+    "pop"
+   ],
+   "gain": 0.4
+  },
+  "pop-soft": {
+   "takes": [
+    "pop"
+   ],
+   "gain": 0.25
+  },
+  "click": {
+   "takes": [
+    "click",
+    "click-soft"
+   ],
+   "gain": 0.45
+  },
+  "key": {
+   "takes": [
+    "key-press"
+   ],
+   "gain": 0.22
+  },
+  "typing": {
+   "takes": [
+    "typing"
+   ],
+   "gain": 0.2,
+   "fadeOut": 0.12
+  },
+  "whoosh": {
+   "takes": [
+    "whoosh",
+    "whoosh-cinematic"
+   ],
+   "gain": 0.5
+  },
+  "whoosh-short": {
+   "takes": [
+    "whoosh-short"
+   ],
+   "gain": 0.4
+  },
+  "riser": {
+   "takes": [
+    "riser"
+   ],
+   "gain": 0.45
+  },
+  "impact": {
+   "takes": [
+    "impact-bass-1"
+   ],
+   "gain": 0.7
+  }
+ }
+}

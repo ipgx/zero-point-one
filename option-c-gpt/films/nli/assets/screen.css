@@ -1,0 +1,145 @@
+/* NLI film: the planner's screen, built in HTML for the film. Link from every screen scene after kit.css.
+   Left: a PTV Visum 2025 main window (layout from the manual's program-window figure, never its image).
+   Right: the chat panel "TDM - Assistant", tokens and parts copied from VISUM-MCP/chat/ui.html at 2x. */
+.vw { position: absolute; left: 0; top: 0; width: 1236px; height: 1080px; background: #f3f3f3; overflow: hidden;
+  font-family: Inter, sans-serif; color: #1b1b1b; }
+.vw-title { position: absolute; left: 0; top: 0; width: 1236px; height: 42px; background: #fff; border-bottom: 1px solid #e3e3e3;
+  display: flex; align-items: center; font: 400 17px/1 Inter, sans-serif; white-space: nowrap; }
+.vw-title .ic { width: 20px; height: 20px; margin: 0 12px 0 14px; border-radius: 4px; background: #2f5f9e; position: relative; flex: none; }
+.vw-title .ic::after { content: ""; position: absolute; left: 5px; top: 5px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 2px; }
+.vw-title .win { margin-left: auto; display: flex; height: 42px; }
+.vw-title .win i { width: 46px; height: 42px; position: relative; }
+.vw-title .win i::after { content: ""; position: absolute; left: 18px; top: 20px; width: 11px; height: 1px; background: #333; }
+.vw-title .win i.mx::after { top: 15px; height: 10px; width: 10px; background: none; border: 1px solid #333; }
+.vw-title .win i.x::before, .vw-title .win i.x::after { left: 17px; top: 20px; width: 13px; transform: rotate(45deg); }
+.vw-title .win i.x::before { content: ""; position: absolute; height: 1px; background: #333; transform: rotate(-45deg); }
+.vw-menu { position: absolute; left: 0; top: 42px; width: 1236px; height: 34px; background: #fff; display: flex; align-items: center;
+  gap: 22px; padding-left: 14px; font: 400 17px/1 Inter, sans-serif; white-space: nowrap; }
+.vw-tools { position: absolute; left: 0; top: 76px; width: 1236px; height: 46px; background: #f7f7f7; border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #dcdcdc; display: flex; align-items: center; gap: 6px; padding-left: 12px; }
+.vw-tools i { width: 26px; height: 26px; border-radius: 4px; background: #fff; border: 1px solid #d6d6d6; flex: none; }
+.vw-tools i.g { margin-left: 10px; }
+.vw-tools .box { height: 28px; border: 1px solid #c8c8c8; background: #fff; border-radius: 3px; font: 400 15px/26px Inter, sans-serif;
+  color: #555; padding: 0 30px 0 8px; margin-left: 12px; white-space: nowrap; position: relative; }
+.vw-tools .box::after { content: ""; position: absolute; right: 10px; top: 10px; border: 5px solid transparent; border-top-color: #555; }
+/* docked windows, left */
+.vw-dock { position: absolute; left: 0; top: 122px; width: 252px; height: 924px; background: #fff; border-right: 1px solid #cfcfcf; }
+.vw-hd { height: 30px; background: #dfe7f1; border-bottom: 1px solid #c7d2e0; font: 700 15px/30px Inter, sans-serif; padding-left: 10px; white-space: nowrap; }
+.vw-objs { padding: 6px 0; }
+.vw-objs div { height: 29px; display: flex; align-items: center; gap: 10px; padding-left: 12px; font: 400 16px/1 Inter, sans-serif; white-space: nowrap; }
+.vw-objs div::before { content: ""; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-top: 9px solid #8a96a8; flex: none; }
+.vw-qv { position: absolute; left: 0; top: 438px; width: 251px; }
+.vw-qv .row { display: flex; height: 30px; border-bottom: 1px solid #ececec; font: 400 15px/30px Inter, sans-serif; white-space: nowrap; }
+.vw-qv .row span { width: 112px; padding-left: 10px; color: #555; border-right: 1px solid #ececec; flex: none; }
+.vw-qv .row b { font-weight: 400; padding-left: 8px; overflow: hidden; text-overflow: ellipsis; }
+/* the network editor */
+.vw-ed { position: absolute; left: 252px; top: 122px; width: 984px; height: 924px; background: #fff; }
+.vw-edtools { position: absolute; left: 0; top: 0; width: 984px; height: 38px; background: #f7f7f7; border-bottom: 1px solid #dcdcdc;
+  display: flex; align-items: center; gap: 6px; padding-left: 10px; }
+.vw-edtools i { width: 22px; height: 22px; border-radius: 3px; background: #fff; border: 1px solid #d6d6d6; flex: none; }
+.vw-edtools .box { height: 26px; border: 1px solid #c8c8c8; background: #fff; border-radius: 3px; font: 400 14px/24px Inter, sans-serif;
+  color: #555; padding: 0 28px 0 8px; margin-left: 8px; white-space: nowrap; position: relative; }
+.vw-map { position: absolute; left: 0; top: 38px; width: 984px; height: 852px; overflow: hidden; background: #f4f4f2; }
+.vw-map > img, .vw-map > svg { position: absolute; left: 0; top: 0; width: 984px; height: 852px; }
+.vw-tabs { position: absolute; left: 0; top: 890px; width: 984px; height: 34px; background: #f0f0f0; border-top: 1px solid #d0d0d0;
+  display: flex; font: 400 15px/33px Inter, sans-serif; white-space: nowrap; }
+.vw-tabs span { padding: 0 16px; border-right: 1px solid #d6d6d6; color: #444; }
+.vw-tabs span.on { background: #fff; color: #111; }
+.vw-status { position: absolute; left: 0; top: 1046px; width: 1236px; height: 34px; background: #f0f0f0; border-top: 1px solid #d0d0d0;
+  font: 400 15px/33px Inter, sans-serif; color: #333; white-space: nowrap; }
+.vw-status span { position: absolute; top: 0; }
+/* a Visum list window floating over the editor */
+.vw-list { position: absolute; background: #fff; border: 1px solid #9aa7b8; box-shadow: 0 8px 24px rgba(0,0,0,.18); overflow: hidden; }
+.vw-list .vw-hd { display: flex; justify-content: space-between; padding-right: 10px; }
+.vw-list .vw-hd { height: 34px; line-height: 34px; font-size: 17px; }
+.vw-list table { border-collapse: collapse; font: 400 20px/1 Inter, sans-serif; white-space: nowrap; width: 100%; }
+.vw-list th { height: 36px; background: #f2f4f7; border: 1px solid #d9dee6; font-weight: 700; padding: 0 14px; text-align: right; }
+.vw-list td { height: 36px; border: 1px solid #e3e6ea; padding: 0 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.vw-list tr.sel td { background: #cce4f7; }
+
+/* the chat panel: header, log, composer (2x the real panel) */
+.cp { position: absolute; left: 1236px; top: 0; width: 684px; height: 1080px; background: #fff; border-left: 2px solid #d4d4d8;
+  font-family: Inter, sans-serif; color: #09090b; overflow: hidden; }
+.cp-head { position: absolute; left: 0; top: 0; width: 684px; height: 104px; border-bottom: 2px solid #e4e4e7; }
+.cp-mark { position: absolute; display: grid; place-items: center; border-radius: 50%; background: #18181b; }
+.cp-mark::after { content: ""; border-radius: 50%; border: 4px solid #fafafa; width: 36%; height: 36%; box-sizing: border-box; }
+.cp-head .cp-mark { left: 26px; top: 24px; width: 56px; height: 56px; }
+.cp-title { position: absolute; left: 102px; top: 22px; font: 700 28px/1.2 Inter, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+.cp-sub { position: absolute; left: 102px; top: 60px; font: 400 23px/1.2 Inter, sans-serif; color: #71717a; white-space: nowrap; display: flex; align-items: center; gap: 12px; }
+.cp-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; position: relative; }
+.cp-dot.ok { background: #16a34a; box-shadow: 0 0 0 6px rgba(22,163,74,.18); }
+.cp-dot.busy { background: #d97706; box-shadow: 0 0 0 6px rgba(217,119,6,.2); }
+.cp-icons { position: absolute; right: 26px; top: 34px; display: flex; gap: 22px; }
+.cp-icons svg { width: 32px; height: 32px; color: #71717a; }
+.cp-log { position: absolute; left: 0; top: 106px; width: 684px; height: 770px; overflow: hidden; }
+.cp-scroll { position: absolute; left: 0; top: 0; width: 684px; }
+.cp-it { position: absolute; left: 28px; width: 620px; }
+.cp-user { display: flex; justify-content: flex-end; }
+.cp-bubble { background: #18181b; color: #fafafa; border-radius: 34px 34px 8px 34px; padding: 14px 26px; font: 400 28px/40px Inter, sans-serif; white-space: nowrap; }
+.cp-who { display: flex; align-items: center; gap: 16px; height: 36px; font: 700 25px/1 Inter, sans-serif; white-space: nowrap; }
+.cp-who .cp-mark { position: relative; width: 36px; height: 36px; }
+.cp-tool { height: 66px; border: 2px solid #e4e4e7; border-radius: 20px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.05);
+  display: flex; align-items: center; gap: 16px; padding: 0 18px; font: 400 25px/1.2 Inter, sans-serif; color: #71717a; white-space: nowrap; overflow: hidden; }
+.cp-tool .nm { color: #09090b; flex: none; }
+.cp-tool .ar { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 400 21px/1 "JetBrains Mono", monospace; }
+.cp-tool .st { position: relative; width: 30px; height: 30px; flex: none; }
+.cp-tool .spin { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border: 3px solid #e4e4e7; border-top-color: #09090b; border-radius: 50%; box-sizing: border-box; }
+.cp-tool .ok { position: absolute; inset: 0; opacity: 0; }
+.cp-tool .ok svg { width: 30px; height: 30px; color: #16a34a; display: block; }
+.cp-tool .chev { width: 26px; height: 26px; flex: none; color: #71717a; }
+.cp-ans { font: 400 28px/40px Inter, sans-serif; color: #09090b; white-space: nowrap; }
+.cp-ans b { font-weight: 700; }
+.cp-foot { position: absolute; left: 0; bottom: 0; width: 684px; height: 204px; background: #fff; }
+.cp-comp { position: absolute; left: 24px; bottom: 100px; width: 636px; height: 92px; border: 2px solid #a1a1aa; border-radius: 32px;
+  background: #fff; box-shadow: 0 0 0 6px rgba(161,161,170,.3); }
+.cp-ph, .cp-ty { position: absolute; left: 28px; font: 400 28px/40px Inter, sans-serif; white-space: nowrap; }
+.cp-ph { top: 26px; color: #71717a; width: 532px; overflow: hidden; }   /* the real textarea clips its wrapped placeholder to one row */
+.cp-ty { top: 26px; color: #09090b; }
+.cp-ty i { display: inline-block; width: 3px; height: 32px; background: #09090b; vertical-align: -6px; margin-left: 2px; }
+.cp-send { position: absolute; right: 14px; bottom: 14px; width: 62px; height: 62px; border-radius: 50%; background: #18181b; display: grid; place-items: center; }
+.cp-send svg { width: 32px; height: 32px; color: #fafafa; }
+.cp-hint { position: absolute; left: 0; top: 112px; width: 684px; text-align: center; font: 400 20px/30px Inter, sans-serif; color: #71717a; white-space: nowrap; }
+.cp-hint span + span { margin-left: 22px; }
+.cp-hint kbd { font: 400 18px/1 Inter, sans-serif; background: #f4f4f5; border: 2px solid #e4e4e7; border-radius: 8px; padding: 2px 8px; }
+/* empty state (s01 only), laid out absolutely so the film knows where each chip is (log-relative px) */
+.cp-empty { position: absolute; left: 0; top: 0; width: 684px; height: 770px; }
+.cp-empty .cp-mark { left: 306px; top: 18px; width: 72px; height: 72px; }
+.cp-empty h2 { position: absolute; left: 0; top: 112px; width: 684px; margin: 0; text-align: center; font: 700 36px/47px Inter, sans-serif; letter-spacing: -.02em; }
+.cp-empty p { position: absolute; left: 42px; top: 170px; width: 600px; margin: 0; text-align: center; font: 400 26px/39px Inter, sans-serif; color: #71717a; white-space: normal; }
+.cp-empty .lab { position: absolute; left: 32px; top: 316px; font: 400 23px/1 Inter, sans-serif; color: #71717a; white-space: nowrap; }
+.cp-chip { position: absolute; left: 28px; width: 628px; display: flex; align-items: center; height: 66px; border: 2px solid #e4e4e7; border-radius: 20px;
+  background: #fff; padding: 0 20px 0 24px; font: 400 26px/1 Inter, sans-serif; text-align: left; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,.05); }
+.cp-chip span { flex: 1; }
+.cp-chip svg { width: 28px; height: 28px; color: #71717a; flex: none; }
+.cp-think { position: absolute; left: 28px; top: 0; width: 620px; height: 36px; font: 400 25px/36px Inter, sans-serif; color: #71717a; white-space: nowrap; }
+.cp-think .dots { position: absolute; left: 0; top: 13px; display: flex; gap: 6px; }
+.cp-think .dots i { width: 10px; height: 10px; border-radius: 50%; background: #71717a; }
+.cp-think .tx { position: absolute; left: 52px; top: 0; }
+
+/* Visum: status-bar progress while a procedure runs (s06) */
+.vw-prog { position: absolute; top: 10px; width: 220px; height: 14px; border: 1px solid #9aa7b8; background: #fff; }
+.vw-prog i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #3c8d40; transform-origin: 0 50%; }
+/* a browser window with the HTML page viz_count_vs_volume writes (s04); page tokens from vtools/dataviz.py */
+.nl-win { position: absolute; background: #f7f7f5; border: 1px solid #9aa7b8; box-shadow: 0 10px 30px rgba(0,0,0,.22); overflow: hidden; font-family: Inter, sans-serif; color: #0b0b0b; }
+.nl-win .bar { height: 38px; background: #fff; border-bottom: 1px solid #d9d8d2; display: flex; align-items: center; padding-left: 14px; font: 400 17px/1 Inter, sans-serif; white-space: nowrap; }
+.nl-win .card { position: absolute; background: #fff; border: 1px solid #d9d8d2; border-radius: 12px; }
+.nl-kpi { position: absolute; white-space: nowrap; }
+.nl-kpi .v { font: 700 30px/1 Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.nl-kpi .l { font: 400 18px/1 Inter, sans-serif; color: #52514e; margin-top: 8px; }
+
+/* film helpers: stacked quick-view states, the status dots and texts that the timeline switches, the cursor's pivot */
+.vw-qv > div { position: absolute; left: 0; top: 0; width: 251px; background: #fff; }
+.nl-dots { position: relative; width: 14px; height: 14px; flex: none; }
+.nl-dots .cp-dot { position: absolute; left: 0; top: 0; }
+.nl-sw { position: relative; width: 420px; height: 28px; }
+.nl-sw span { position: absolute; left: 0; top: 0; line-height: 28px; white-space: nowrap; }
+.nl-cur { left: 0; top: 0; transform-origin: 0 0; }
+.nl-ov { position: absolute; left: 0; top: 0; width: 984px; height: 852px; }
+
+/* film-drawn: the top-left veil (the kit's veil, shaped to the headline block so the screen below stays clear) */
+.nl-veil { position: absolute; left: 0; top: 42px; width: 1000px; height: 560px;
+  background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.9) 62%, rgba(255,255,255,0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%); }
+.nl-ex { position: absolute; right: 704px; top: 966px; height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; border: 2px solid rgba(11,31,23,.25);
+  font: 400 21px/36px Inter, sans-serif; color: #3C5248; white-space: nowrap; }

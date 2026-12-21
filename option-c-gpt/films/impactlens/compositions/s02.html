@@ -1,0 +1,107 @@
+<!-- s02 Segments: the study's segment results as a small table (trips count up, prop share "$X"), then the trips become the
+     report's bars and the prop share moves into the top bar. Illustrative values, the same as the page mimic. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s02-ui { position: absolute; inset: 0; }
+    #s02-card { left: 940px; top: 214px; width: 840px; height: 540px; }
+    #s02-card > * { position: absolute; }
+    #s02-head { left: 44px; right: 44px; top: 36px; display: flex; justify-content: space-between; align-items: baseline; }
+    #s02-hair { left: 44px; top: 96px; width: 752px; height: 2px; background: var(--edge); }
+    .s02-col { top: 118px; }
+    #s02-c2 { right: 320px; } #s02-c3 { right: 44px; }
+    #s02-lab { left: 44px; top: 118px; }
+    .s02-sg { left: 44px; font: 500 28px/60px Inter, sans-serif; color: var(--ink2); white-space: nowrap; }
+    .s02-vl { right: 320px; font: 700 30px/60px Inter, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .s02-ps { right: 44px; font: 600 30px/60px Inter, sans-serif; color: var(--ink2); }
+    .s02-rule { left: 44px; width: 752px; height: 2px; background: #ECEAE4; }
+    #s02-card .s02-br { left: 200px; height: 38px; }   /* beats kit.css's .il-bar height: 100% in any order */
+    #s02-share { left: 200px; top: 181px; width: 470px; padding-right: 16px; text-align: right; white-space: nowrap;
+      font: 600 24px/38px Inter, sans-serif; color: #F7F6F2; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div class="sf" id="s02-stage">
+      <div id="s02-ui" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <h1 class="sf-hl" id="s02-hl"><span class="ln"><span id="s02-l1">Every segment,</span></span><span class="ln"><span id="s02-l2" class="acc">at a glance.</span></span></h1>
+        <p class="sf-sub" id="s02-sub">Trips added and prop share for each segment</p>
+        <div class="il-card" id="s02-card">
+          <div id="s02-head"><b class="il-title">Segments</b><span class="il-study">Sample Study A (illustrative)</span></div>
+          <i id="s02-hair"></i>
+          <p class="il-lab s02-col" id="s02-c1" style="left:44px">Segment</p>
+          <p class="il-lab s02-col" id="s02-c2">Trips added</p>
+          <p class="il-lab s02-col" id="s02-c3">Prop share</p>
+          <p class="il-lab" id="s02-lab" data-layout-allow-overlap>Segments · trips added</p>
+
+          <i class="s02-rule" id="s02-r0" style="top:244px"></i>
+          <i class="s02-rule" id="s02-r1" style="top:332px"></i>
+          <i class="s02-rule" id="s02-r2" style="top:420px"></i>
+
+          <i class="il-bar s02-br" id="s02-b0" style="top:181px; width:470px; background:#6B4A9E"></i>
+          <i class="il-bar s02-br" id="s02-b1" style="top:269px; width:333px; background:#9C84C4"></i>
+          <i class="il-bar s02-br" id="s02-b2" style="top:357px; width:235px; background:#9C84C4"></i>
+          <i class="il-bar s02-br" id="s02-b3" style="top:445px; width:137px; background:#CBBDE3"></i>
+          <p id="s02-share">Prop share: $X (illustrative)</p>
+
+          <p class="s02-sg" id="s02-s0" style="top:170px">Segment 1</p>
+          <p class="s02-sg" id="s02-s1" style="top:258px">Segment 2</p>
+          <p class="s02-sg" id="s02-s2" style="top:346px">Segment 3</p>
+          <p class="s02-sg" id="s02-s3" style="top:434px">Segment 4</p>
+          <b class="s02-vl" id="s02-v0" style="top:170px">0</b>
+          <b class="s02-vl" id="s02-v1" style="top:258px">0</b>
+          <b class="s02-vl" id="s02-v2" style="top:346px">0</b>
+          <b class="s02-vl" id="s02-v3" style="top:434px">0</b>
+          <p class="s02-ps" id="s02-p0" style="top:170px">$X</p>
+          <p class="s02-ps" id="s02-p1" style="top:258px">$X</p>
+          <p class="s02-ps" id="s02-p2" style="top:346px">$X</p>
+          <p class="s02-ps" id="s02-p3" style="top:434px">$X</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const trips = [120, 85, 60, 35];              // illustrative, the same as js/mock-impactlens.js (Sample Study A)
+      const fadeIn = (sel, at, d = 8) => tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: d * F, ease: "power2.out" }, at);
+      const fadeOut = (sel, at) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 6 * F, ease: "power2.in", immediateRender: false }, at);
+
+      // headline and sub-line
+      tl.fromTo("#s02-l1", { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, 0.2);
+      tl.fromTo("#s02-l2", { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, 0.2 + 4 * F);
+      fadeIn("#s02-sub", 0.6, 12);
+
+      // the table is on screen from the cut (a plate, as in the reference); 0.8–1.7 rows, 9 frames apart;
+      // each trip count runs 1.0 s and lands with a small bump
+      // starting states are set now, not with tl.set(…, 0): a fresh timeline sought to 0 does not fire its sets at 0
+      gsap.set(["#s02-lab", "#s02-share"], { opacity: 0 });
+      gsap.set(".s02-br", { scaleX: 0 });
+      for (let i = 0; i < 4; i++) {
+        const at = 0.8 + i * 9 * F, el = document.getElementById("s02-v" + i), n = { v: 0 };
+        fadeIn([`#s02-s${i}`, `#s02-v${i}`, `#s02-p${i}`], at);
+        if (i < 3) fadeIn(`#s02-r${i}`, at);
+        // floor, not round: the final value shows on the landing frame, not before it
+        tl.fromTo(n, { v: 0 }, { v: trips[i], duration: 1.0, ease: "power2.out", onUpdate: () => { el.textContent = Math.floor(n.v + 1e-6); } }, at + 0.2);
+        tl.fromTo(el, { scale: 1.06 }, { scale: 1, duration: 6 * F, ease: "power2.out", immediateRender: false }, at + 1.2);
+      }
+
+      // 4.2 the table becomes the report's bars: prop share and the column heads leave, the values slide right, bars grow
+      fadeOut(["#s02-p0", "#s02-p1", "#s02-p2", "#s02-p3", "#s02-c1", "#s02-c2", "#s02-c3", "#s02-r0", "#s02-r1", "#s02-r2"], 4.2);
+      tl.fromTo("#s02-lab", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 8 * F, ease: "power2.out", immediateRender: false }, 4.35);
+      tl.fromTo(".s02-vl", { x: 0 }, { x: 276, duration: 0.6, ease: "power3.inOut", immediateRender: false }, 4.3);
+      for (let i = 0; i < 4; i++) {
+        tl.fromTo("#s02-b" + i, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, 4.4 + i * 3 * F);
+      }
+      // 5.2 the prop share lands inside the top bar
+      tl.fromTo("#s02-share", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 10 * F, ease: "power2.out", immediateRender: false }, 5.2);
+
+      // exit 7.67–7.93: the words leave; the card hard-cuts on the bar line
+      tl.to(["#s02-hl", "#s02-sub"], { opacity: 0, y: -20, duration: 8 * F, ease: "power2.in" }, 7.67);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

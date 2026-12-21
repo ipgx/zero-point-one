@@ -1,0 +1,10 @@
+{
+  "name": "nli-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python build/map.py && node build/scenes.mjs && node sound/cues.mjs",
+    "check": "node hf.mjs check",
+    "render": "node hf.mjs render -q delivery -o renders/nli-film.mp4"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "fps": 30,
+  "nudgeFrames": 1,
+  "lane": 3,
+  "filmEnd": 52,
+  "scenes": { "s01": 0, "s02": 8, "s03": 16, "s04": 24, "s05": 44 },
+
+  "files": {
+    "_note": "Copied from the ShareFlow AI film (its measured values): peak = seconds from file start to its loudest point, end = where the sound has died, mediaStart = leading part skipped. click/click-soft are byte-identical files.",
+    "pop":              { "src": "assets/sfx/pop.mp3",              "peak": 0.120, "end": 0.27,  "truePeakDb": -3.2 },
+    "click":            { "src": "assets/sfx/click.mp3",            "peak": 0.073, "end": 0.20,  "truePeakDb": -4.7 },
+    "click-soft":       { "src": "assets/sfx/click-soft.mp3",       "peak": 0.073, "end": 0.20,  "truePeakDb": -4.7 },
+    "typing":           { "src": "assets/sfx/typing.mp3",           "peak": 0.457, "end": 1.495, "mediaStart": 0.43, "truePeakDb": -9.0, "_why": "first key at 0.454 after 0.436 s of silence; aligned on that first key" },
+    "whoosh":           { "src": "assets/sfx/whoosh.mp3",           "peak": 0.162, "end": 0.376, "truePeakDb": -2.0 },
+    "whoosh-cinematic": { "src": "assets/sfx/whoosh-cinematic.mp3", "peak": 2.503, "end": 3.3, "mediaStart": 2.0, "fadeOut": 0.5, "truePeakDb": 0.2 },
+    "riser":            { "src": "assets/sfx/riser.mp3",            "peak": 3.472, "end": 4.25,  "fadeIn": 0.2, "fadeOut": 0.05, "truePeakDb": 0.8, "_why": "builds 1.36-2.6 s, plateau -3 dB to 4.15 s, then silence; loudest point 3.472" },
+    "impact-bass-1":    { "src": "assets/sfx/impact-bass-1.mp3",    "peak": 0.073, "end": 2.07,  "truePeakDb": -0.4 }
+  },
+
+  "types": {
+    "_note": "takes rotate by the cue's count within its type; gain is multiplied by vary[count % 3] so repeats are not identical",
+    "vary": [1.0, 0.92, 0.96],
+    "pop":          { "takes": ["pop"], "gain": 0.4 },
+    "pop-soft":     { "takes": ["pop"], "gain": 0.25 },
+    "click":        { "takes": ["click", "click-soft"], "gain": 0.45 },
+    "typing":       { "takes": ["typing"], "gain": 0.2, "fadeOut": 0.12 },
+    "whoosh":       { "takes": ["whoosh", "whoosh-cinematic"], "gain": 0.5 },
+    "riser":        { "takes": ["riser"], "gain": 0.45 },
+    "impact":       { "takes": ["impact-bass-1"], "gain": 0.7 }
+  },
+
+  "cues": [
+    { "scene": "s01", "t": 0.9, "sfx": "pop-soft", "why": "the lens settles in the square; the outline appears" },
+    { "scene": "s01", "t": 2.0, "sfx": "whoosh", "why": "pill opens as a window" },
+    { "scene": "s01", "t": 6.0, "sfx": "pop", "why": "the empty one-page report" },
+
+    { "scene": "s02", "t": 0.8, "sfx": "pop-soft", "why": "row 1" },
+    { "scene": "s02", "t": 1.1, "sfx": "pop-soft", "why": "row 2" },
+    { "scene": "s02", "t": 1.4, "sfx": "pop-soft", "why": "row 3" },
+    { "scene": "s02", "t": 1.7, "sfx": "pop-soft", "why": "row 4" },
+    { "scene": "s02", "t": 4.4, "sfx": "pop", "why": "trips become bars" },
+    { "scene": "s02", "t": 5.2, "sfx": "pop-soft", "why": "prop share lands in the top bar" },
+
+    { "scene": "s03", "t": 0.9, "sfx": "pop-soft", "why": "row 1" },
+    { "scene": "s03", "t": 1.2, "sfx": "pop-soft", "why": "row 2" },
+    { "scene": "s03", "t": 1.5, "sfx": "pop-soft", "why": "row 3" },
+    { "scene": "s03", "t": 1.8, "sfx": "pop-soft", "why": "row 4" },
+    { "scene": "s03", "t": 2.1, "sfx": "pop-soft", "why": "row 5" },
+    { "scene": "s03", "t": 4.2, "sfx": "whoosh", "why": "rows fold into LOS tiles (second whoosh: the cinematic take)" },
+    { "scene": "s03", "t": 5.8, "sfx": "pop", "why": "the E tile pulses" },
+
+    { "scene": "s04", "t": 1.5, "sfx": "pop-soft", "why": "segment bars" },
+    { "scene": "s04", "t": 2.3, "sfx": "pop-soft", "why": "prop share" },
+    { "scene": "s04", "t": 2.7, "sfx": "pop-soft", "why": "LOS tiles" },
+    { "scene": "s04", "t": 3.5, "sfx": "pop", "why": "Download report button" },
+    { "scene": "s04", "t": 4.9, "sfx": "click", "why": "cursor clicks Download report" },
+    { "scene": "s04", "t": 6.3, "from": 5.0, "sfx": "riser", "why": "lift and drop: runs 5.0 -> 6.3, loudest point on the landing, cut there" },
+    { "scene": "s04", "t": 6.3, "sfx": "impact", "why": "the sheet lands (the one big impact)" },
+    { "scene": "s04", "t": 6.5, "sfx": "pop", "why": "PDF tag" },
+    { "scene": "s04", "t": 10.9, "sfx": "pop", "why": "chip County engineer" },
+    { "scene": "s04", "t": 11.2, "sfx": "pop", "why": "chip Commissioner" },
+    { "scene": "s04", "t": 11.5, "sfx": "pop", "why": "chip Developer" },
+    { "scene": "s04", "t": 12.0, "until": 13.05, "sfx": "typing", "why": "the decision typed" },
+    { "scene": "s04", "t": 15.4, "sfx": "whoosh", "why": "Study B slides in on top of A" },
+    { "scene": "s04", "t": 16.0, "sfx": "pop-soft", "why": "Study B lands" },
+    { "scene": "s04", "t": 17.5, "sfx": "pop-soft", "why": "Study C lands" },
+
+    { "scene": "s05", "t": 0.9, "sfx": "click", "why": "cursor clicks the badge" },
+    { "scene": "s05", "t": 1.0, "sfx": "impact", "gain": 0.4, "why": "soft end impact (same take, lower gain)" },
+    { "scene": "s05", "t": 1.5, "sfx": "pop", "why": "the name lands" },
+    { "scene": "s05", "t": 3.4, "sfx": "pop-soft", "why": "chips" }
+  ]
+}

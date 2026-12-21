@@ -1,0 +1,47 @@
+[
+  {
+    "file": "01-vc-walls-county",
+    "w": 1920,
+    "h": 1080,
+    "title": "3D volume-to-capacity walls across Orange County",
+    "kind": "app capture",
+    "attribution": "Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap",
+    "shows": "Oblique 3D map of Orange County roads drawn as walls colored by volume-to-capacity ratio, red where over capacity."
+  },
+  {
+    "file": "02-ui-table-edit",
+    "w": 2000,
+    "h": 1125,
+    "title": "ShareFlow AI with one capacity cell edited: v/c and LOS recompute (174 over capacity)",
+    "kind": "app capture",
+    "attribution": "Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap",
+    "shows": "ShareFlow AI interface with future v/c map, legend, lens tools and an editable segment table searched for Reams Rd."
+  },
+  {
+    "file": "03-half-mile-ring-reams",
+    "w": 1920,
+    "h": 1080,
+    "title": "Half-mile lens around Reams Road",
+    "kind": "app capture",
+    "attribution": "Basemap: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap",
+    "shows": "Oblique map with a dashed half-mile buffer around a congested road segment, color-coded corridors and nearby parcels."
+  },
+  {
+    "file": "04-segment-atlas-network",
+    "w": 1600,
+    "h": 1000,
+    "title": "Segment Atlas v3, a related map of the same 841 segments by final volume / capacity",
+    "kind": "app capture",
+    "attribution": "MapLibre | OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+    "shows": "Segment Atlas web app showing 841 Orange County road segments colored by final volume/capacity on a dark basemap."
+  },
+  {
+    "file": "05-cms-segment-comparison",
+    "w": 1939,
+    "h": 1335,
+    "title": "CMS segment check: the county's 388 Appendix A segments against the 841-segment shapefile",
+    "kind": "model plot",
+    "attribution": "",
+    "shows": "Line map comparing CMS report segments with the shapefile: 294 exact matches, 45 name and 47 limit differences, 2 missing."
+  }
+]

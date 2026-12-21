@@ -1,0 +1,169 @@
+<!-- s04 Report and Readers (20 s, one composition so the sheet carries through):
+     0-10 the report assembles from the two inputs, the cursor clicks "Download report", the card lifts and drops as a one-page sheet;
+     10-15 who reads it and the decision it serves; 15-20 Sample Study B, then C, are dealt on top of it in the same format. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s04-ui { position: absolute; inset: 0; }
+    /* the card rules carry #s04-ui so they beat kit.css's .il-* rules whatever order the two style sheets end up in */
+    #s04-ui .s04-card { left: 940px; top: 170px; width: 840px; height: 736px; }
+    #s04-ui .s04-card > * { position: absolute; }
+    #s04-ui .s04-hd { left: 44px; right: 44px; top: 36px; padding-bottom: 0; }
+    #s04-ui .s04-rl { left: 44px; top: 91px; width: 752px; }
+    #s04-ui .s04-st { left: 44px; top: 114px; }
+    #s04-ui .s04-lb { left: 44px; }
+    #s04-ui .s04-sg { left: 44px; font: 500 26px/38px Inter, sans-serif; color: var(--ink2); white-space: nowrap; }
+    #s04-ui .s04-br { left: 200px; height: 38px; }
+    #s04-ui .s04-vl { right: 44px; font: 700 28px/38px Inter, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+    #s04-ui .s04-ps { left: 200px; top: 210px; width: 470px; padding-right: 16px; text-align: right; white-space: nowrap;
+      font: 600 24px/38px Inter, sans-serif; color: #F7F6F2; }
+    #s04-ui .s04-tl { top: 466px; width: 136px; height: 80px; font-size: 40px; }
+    #s04-ui .s04-tx { top: 556px; width: 136px; text-align: center; font: 500 24px/30px Inter, sans-serif; color: var(--ink2); white-space: nowrap; }
+    #s04-ui .s04-bt { left: 44px; top: 640px; height: 60px; border-radius: 30px; }
+    #s04-pdf { position: absolute; right: 210px; top: 192px; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--acc);
+      color: #F7F6F2; font: 600 24px/44px Inter, sans-serif; white-space: nowrap; box-shadow: 0 6px 14px rgba(24, 32, 43, .18); }
+    #s04-cursor { left: 1100px; top: 838px; transform-origin: 0 0; }
+    #s04-chips { position: absolute; left: 96px; top: 450px; display: flex; gap: 12px; }
+    #s04-dec { position: absolute; left: 96px; top: 556px; }
+    #s04-dec .lab { font: 600 28px/1.2 Inter, sans-serif; color: var(--ink2); letter-spacing: -.01em; }
+    #s04-dec .line { margin-top: 12px; height: 52px; font: 600 40px/52px Inter, sans-serif; letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
+    #s04-caret { display: inline-block; width: 4px; height: 42px; margin-left: 4px; vertical-align: -6px; background: var(--acc); }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div class="sf" id="s04-stage">
+      <div id="s04-ui" class="clip" data-start="0" data-duration="20" data-track-index="0">
+        <h1 class="sf-hl" id="s04-hl" data-layout-allow-overlap data-layout-allow-overflow><span class="ln"><span id="s04-l1">One click.</span></span><span class="ln"><span id="s04-l2" class="acc">One report.</span></span></h1>
+        <p class="sf-sub" id="s04-sub">Downloads the visual executive summary</p>
+        <h1 class="sf-hl" id="s04-hlr" data-layout-allow-overlap data-layout-allow-overflow><span class="ln"><span id="s04-r1">Read in</span></span><span class="ln"><span id="s04-r2" class="acc">five minutes.</span></span></h1>
+        <div id="s04-chips">
+          <div class="sf-chip" id="s04-k0">County engineer</div>
+          <div class="sf-chip" id="s04-k1">Commissioner</div>
+          <div class="sf-chip" id="s04-k2">Developer</div>
+        </div>
+        <div id="s04-dec">
+          <p class="lab" id="s04-declab">The decision</p>
+          <p class="line"><span id="s04-typed"></span><i id="s04-caret"></i></p>
+        </div>
+        <h1 class="sf-hl" id="s04-hls" data-layout-allow-overlap data-layout-allow-overflow><span class="ln"><span id="s04-m1">Same format,</span></span><span class="ln"><span id="s04-m2" class="acc">every study.</span></span></h1>
+
+        <!-- the sheets, back to front: A (the one that assembles), then B and C, dealt on top of it. Filled from the data in the script. -->
+        <div class="il-card s04-card" id="s04-a" data-layout-allow-overlap></div>
+        <div class="il-card s04-card" id="s04-b" data-layout-allow-overlap></div>
+        <div class="il-card s04-card" id="s04-c" data-layout-allow-overlap></div>
+        <div id="s04-pdf">PDF · One page</div>
+        <div class="sf-cursor" id="s04-cursor"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // illustrative studies, the same as js/mock-impactlens.js: [name, trips added per segment, [LOS, delay s, v/c] per intersection]
+      const studies = {
+        a: ["Sample Study A (illustrative)", [120, 85, 60, 35], [["B", 14, "0.52"], ["C", 24, "0.68"], ["C", 29, "0.74"], ["D", 43, "0.86"], ["E", 62, "0.98"]]],
+        b: ["Sample Study B (illustrative)", [90, 60, 30, 20], [["C", 22, "0.61"], ["B", 12, "0.44"], ["D", 38, "0.83"], ["C", 27, "0.70"], ["C", 31, "0.77"]]],
+        c: ["Sample Study C (illustrative)", [70, 55, 25, 15], [["B", 16, "0.49"], ["B", 18, "0.55"], ["C", 25, "0.66"], ["D", 47, "0.89"], ["D", 51, "0.92"]]],
+      };
+      const tone = { A: "lo", B: "lo", C: "lo", D: "mid", E: "hi" };
+      const BAR = ["#6B4A9E", "#9C84C4", "#9C84C4", "#CBBDE3"];
+      const card = (p, [study, trips, ints]) => `
+        <div class="il-head s04-hd" id="${p}-hd"><b>Executive summary</b><span>ImpactLens</span></div>
+        <div class="il-rule s04-rl" id="${p}-rl"></div>
+        <p class="il-study s04-st" id="${p}-st">${study}</p>
+        <p class="il-lab s04-lb" id="${p}-lb1" style="top:164px">Segments · trips added</p>` +
+        trips.map((v, k) => `
+        <p class="s04-sg" id="${p}-sg${k}" style="top:${210 + 50 * k}px">Segment ${k + 1}</p>
+        <i class="il-bar s04-br" id="${p}-br${k}" style="top:${210 + 50 * k}px; width:${Math.round(470 * v / trips[0])}px; background:${BAR[k]}"></i>
+        <b class="s04-vl" id="${p}-vl${k}" style="top:${210 + 50 * k}px">${v}</b>`).join("") + `
+        <p class="s04-ps" id="${p}-ps">Prop share: $X (illustrative)</p>
+        <p class="il-lab s04-lb" id="${p}-lb2" style="top:420px">Intersections · LOS</p>` +
+        ints.map(([los, d, vc], k) => `
+        <div class="il-tile ${tone[los]} s04-tl" id="${p}-tl${k}" style="left:${44 + 154 * k}px">${los}</div>
+        <p class="s04-tx" id="${p}-tx${k}" style="left:${44 + 154 * k}px">Int. ${k + 1}<br>${d} s · ${vc}</p>`).join("") + `
+        <div class="il-btn s04-bt" id="${p}-bt">Download report</div>`;
+      for (const k of ["a", "b", "c"]) document.getElementById("s04-" + k).innerHTML = card("s04-" + k, studies[k]);
+
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const CLICK = 4.9, HIT = 6.3;                 // the button click; the sheet lands (riser and the one big impact)
+      const pop = (sel, at) => tl.fromTo(sel, { scale: 0.86, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.6)" }, at);
+      const fadeIn = (sel, at, d = 8) => tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: d * F, ease: "power2.out" }, at);
+      const rise = (a, b, at) => {
+        tl.fromTo(a, { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, at);
+        tl.fromTo(b, { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, at + 4 * F);
+      };
+      const out = (sel, at) => tl.to(sel, { opacity: 0, y: -20, duration: 8 * F, ease: "power2.in" }, at);
+
+      // ---- 0-10 One click. One report.
+      rise("#s04-l1", "#s04-l2", 0.2);
+      fadeIn("#s04-sub", 0.6, 12);
+      // the blank report (header and rule, as the empty page in s01) is on screen from the cut; it fills in the deck's order:
+      // study, the segment bars, the prop share, the LOS tiles, the button
+      fadeIn("#s04-a-st", 1.2);
+      fadeIn("#s04-a-lb1", 1.35);
+      for (let i = 0; i < 4; i++) {
+        const at = 1.5 + i * 3 * F;
+        fadeIn("#s04-a-sg" + i, at);
+        tl.fromTo("#s04-a-br" + i, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, at);
+        fadeIn("#s04-a-vl" + i, at + 0.35);
+      }
+      tl.fromTo("#s04-a-ps", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 10 * F, ease: "power2.out" }, 2.3);
+      fadeIn("#s04-a-lb2", 2.55);
+      for (let i = 0; i < 5; i++) {
+        pop("#s04-a-tl" + i, 2.7 + i * 3 * F);
+        fadeIn("#s04-a-tx" + i, 2.7 + i * 3 * F + 4 * F);
+      }
+      pop("#s04-a-bt", 3.5);
+
+      // 4.3 the cursor comes in, 4.9 clicks "Download report" (the button presses and turns purple on the same frame)
+      tl.fromTo("#s04-cursor", { x: 420, y: 300, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 16 * F, ease: "power2.inOut" }, 4.3);
+      tl.fromTo("#s04-cursor", { scale: 1 }, { scale: 0.9, duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK);
+      tl.fromTo("#s04-cursor", { scale: 0.9 }, { scale: 1, duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK + 3 * F);
+      tl.fromTo("#s04-cursor", { x: 0, y: 0, opacity: 1 }, { x: 220, y: 180, opacity: 0, duration: 12 * F, ease: "power2.in", immediateRender: false }, 5.15);
+      tl.fromTo("#s04-a-bt", { scale: 1 }, { scale: 0.94, duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK);
+      tl.fromTo("#s04-a-bt", { scale: 0.94 }, { scale: 1, duration: 10 * F, ease: "back.out(2.4)", immediateRender: false }, CLICK + 3 * F);
+      tl.fromTo("#s04-a-bt", { backgroundColor: "#18202B" }, { backgroundColor: "#6B4A9E", duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK);
+
+      // 5.0 the card lifts, 5.5-6.3 it drops onto the desk as a one-page sheet: smaller, tighter corners, a contact shadow
+      tl.fromTo("#s04-a", { scale: 1, y: 0, boxShadow: "0 16px 40px rgba(24,32,43,.12)" },
+        { scale: 1.025, y: -10, boxShadow: "0 40px 80px rgba(24,32,43,.22)", duration: 0.4, ease: "power2.out", immediateRender: false }, 5.0);
+      tl.fromTo("#s04-a", { scale: 1.025, y: -10, borderRadius: 16, boxShadow: "0 40px 80px rgba(24,32,43,.22)" },
+        { scale: 0.88, y: 0, borderRadius: 10, boxShadow: "0 8px 18px rgba(24,32,43,.18)", duration: HIT - 5.5, ease: "power3.in", immediateRender: false }, 5.5);
+      tl.fromTo("#s04-a", { scale: 0.88 }, { scale: 0.874, duration: 3 * F, ease: "power2.out", immediateRender: false }, HIT);
+      tl.fromTo("#s04-a", { scale: 0.874 }, { scale: 0.88, duration: 8 * F, ease: "power2.out", immediateRender: false }, HIT + 3 * F);
+      pop("#s04-pdf", 6.5);
+      out(["#s04-hl", "#s04-sub"], 9.67);
+
+      // ---- 10-15 Read in five minutes: who reads it, and the decision it serves
+      rise("#s04-r1", "#s04-r2", 10.0);
+      pop("#s04-k0", 10.9);
+      pop("#s04-k1", 11.2);
+      pop("#s04-k2", 11.5);
+      fadeIn("#s04-declab", 11.8);
+      const typed = document.getElementById("s04-typed"), text = "Approve, condition or mitigate", n = { v: 0 };
+      gsap.set("#s04-caret", { opacity: 0 });   // now, not tl.set(…, 0): a fresh timeline sought to 0 skips its sets at 0
+      tl.set("#s04-caret", { opacity: 1 }, 11.9);
+      // 1.05 s: the typing sound is 1.07 s long
+      tl.fromTo(n, { v: 0 }, { v: text.length, duration: 1.05, ease: "none", onUpdate: () => { typed.textContent = text.slice(0, Math.floor(n.v + 1e-6)); } }, 12.0);
+      [13.5, 14.1].forEach((t) => { tl.set("#s04-caret", { opacity: 0 }, t); tl.set("#s04-caret", { opacity: 1 }, t + 0.3); });   // caret blinks while it holds
+      out(["#s04-hlr", "#s04-chips", "#s04-dec"], 14.6);
+
+      // ---- 15-20 Same format, every study: B, then C, slide in from the right and land on top of A, each 24 px down and right.
+      // The sheets are opaque and their text starts 39 px inside the edge, so the 24 px that peeks out of each lower sheet is blank paper.
+      rise("#s04-m1", "#s04-m2", 15.2);
+      gsap.set(["#s04-b", "#s04-c"], { opacity: 0, x: 1000, scale: 0.88, borderRadius: 10, boxShadow: "0 8px 18px rgba(24,32,43,.18)" });
+      [["#s04-b", 15.4, 24], ["#s04-c", 16.9, 48]].forEach(([sel, at, d]) => {
+        tl.set(sel, { opacity: 1 }, at);
+        tl.fromTo(sel, { x: 1000, y: d }, { x: d, y: d, duration: 0.6, ease: "power3.out", immediateRender: false }, at);
+        tl.fromTo("#s04-pdf", { x: d - 24, y: d - 24 }, { x: d, y: d, duration: 0.6, ease: "power3.out", immediateRender: false }, at);   // the tag rides the top sheet
+      });
+
+      // exit 19.67-19.93: the headline leaves; the sheets and their tag hard-cut to the end card on the bar line
+      out("#s04-hls", 19.67);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

@@ -1,0 +1,184 @@
+<!-- s01 Problem: the purple logo loader opens into a window onto a long study (grey pages scrolling past), then an empty
+     one-page report pops in front. Loader built like the ShareFlow AI film's s01 (film-reference.md "Opening"). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s01-ui, #s01-loader, #s01-pages { position: absolute; inset: 0; }
+    #s01-screen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    /* the lockup is clipped to the pill's box; values match the outline rect in every phase */
+    #s01-lock { position: absolute; inset: 0; clip-path: inset(488px 908px 488px 908px round 24px); }
+    #s01-row { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s01-badge { left: 908px; top: 488px; background: #F7F6F2; }
+    #s01-glyph { position: absolute; inset: 0; }
+    #s01-word { position: absolute; left: 1016px; top: 488px; width: 440px; height: 104px; text-align: center; white-space: nowrap;
+      font: 700 68px/104px Inter, sans-serif; letter-spacing: -.03em; color: #F7F6F2; }
+    #s01-word span { display: inline-block; }
+
+    /* the long study: three columns of pages, right of the headline column; grey marks only, nothing readable */
+    #s01-cols { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .s01-col { position: absolute; top: 0; width: 250px; }
+    #s01-col0 { left: 1000px; } #s01-col1 { left: 1278px; top: 176px; } #s01-col2 { left: 1556px; }
+    .s01-pg { position: relative; width: 250px; height: 324px; margin-bottom: 28px; background: #fff; border: 2px solid var(--edge);
+      border-radius: 6px; box-shadow: 0 6px 16px rgba(24, 32, 43, .08); overflow: hidden; }
+    .s01-pg i { position: absolute; display: block; border-radius: 3px; }
+    .s01-pg .t { left: 22px; top: 24px; height: 10px; background: #AEB4BD; }
+    .s01-pg .l { left: 22px; height: 6px; background: #D6D9DE; }
+    .s01-pg .tb { left: 22px; width: 204px; height: 112px; border: 2px solid #CDD1D6; border-radius: 2px; background:
+      linear-gradient(#E3E5E8, #E3E5E8) 0 0/100% 20px no-repeat,
+      repeating-linear-gradient(#0000 0 21px, #CDD1D6 21px 23px), repeating-linear-gradient(90deg, #0000 0 49px, #CDD1D6 49px 51px); }
+    .s01-pg .n { left: 115px; top: 300px; width: 20px; height: 5px; background: #D6D9DE; }
+
+    /* the empty one-page report: the s04 card's geometry with grey placeholders */
+    #s01-card { left: 940px; top: 170px; width: 840px; height: 736px; padding: 36px 44px; }
+    #s01-card .il-head { padding-bottom: 14px; }
+    #s01-card .ph { position: absolute; display: block; border-radius: 6px; background: #ECEAE4; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div class="sf" id="s01-stage">
+      <div id="s01-pages" class="clip" data-start="0" data-duration="8" data-track-index="0" data-layout-ignore>
+        <div id="s01-cols">
+          <div class="s01-col" id="s01-col0"></div>
+          <div class="s01-col" id="s01-col1"></div>
+          <div class="s01-col" id="s01-col2"></div>
+        </div>
+      </div>
+
+      <div id="s01-ui" class="clip" data-start="0" data-duration="8" data-track-index="1">
+        <h1 class="sf-hl" id="s01-hla" data-layout-allow-overlap><span class="ln"><span id="s01-a1">A traffic study</span></span><span class="ln"><span id="s01-a2" class="acc">is long.</span></span></h1>
+        <p class="sf-sub" id="s01-sub">Long study PDFs and LOS tables</p>
+        <h1 class="sf-hl" id="s01-hlb" data-layout-allow-overlap><span class="ln"><span id="s01-b1">Decisions need</span></span><span class="ln"><span id="s01-b2" class="acc">one page.</span></span></h1>
+        <div class="il-card" id="s01-card">
+          <div class="il-head"><b>Executive summary</b><span>ImpactLens</span></div>
+          <div class="il-rule"></div>
+          <i class="ph" style="left:44px; top:119px; width:330px; height:20px"></i>
+          <i class="ph" style="left:44px; top:169px; width:300px; height:20px"></i>
+          <i class="ph" style="left:44px; top:222px; width:120px; height:14px"></i><i class="ph" style="left:200px; top:210px; width:470px; height:38px"></i>
+          <i class="ph" style="left:44px; top:272px; width:120px; height:14px"></i><i class="ph" style="left:200px; top:260px; width:400px; height:38px"></i>
+          <i class="ph" style="left:44px; top:322px; width:120px; height:14px"></i><i class="ph" style="left:200px; top:310px; width:330px; height:38px"></i>
+          <i class="ph" style="left:44px; top:372px; width:120px; height:14px"></i><i class="ph" style="left:200px; top:360px; width:260px; height:38px"></i>
+          <i class="ph" style="left:44px; top:425px; width:300px; height:20px"></i>
+          <i class="ph" style="left:44px; top:466px; width:136px; height:80px"></i>
+          <i class="ph" style="left:198px; top:466px; width:136px; height:80px"></i>
+          <i class="ph" style="left:352px; top:466px; width:136px; height:80px"></i>
+          <i class="ph" style="left:506px; top:466px; width:136px; height:80px"></i>
+          <i class="ph" style="left:660px; top:466px; width:136px; height:80px"></i>
+          <i class="ph" style="left:82px; top:564px; width:60px; height:14px"></i><i class="ph" style="left:66px; top:592px; width:92px; height:14px"></i>
+          <i class="ph" style="left:236px; top:564px; width:60px; height:14px"></i><i class="ph" style="left:220px; top:592px; width:92px; height:14px"></i>
+          <i class="ph" style="left:390px; top:564px; width:60px; height:14px"></i><i class="ph" style="left:374px; top:592px; width:92px; height:14px"></i>
+          <i class="ph" style="left:544px; top:564px; width:60px; height:14px"></i><i class="ph" style="left:528px; top:592px; width:92px; height:14px"></i>
+          <i class="ph" style="left:698px; top:564px; width:60px; height:14px"></i><i class="ph" style="left:682px; top:592px; width:92px; height:14px"></i>
+          <i class="ph" style="left:44px; top:640px; width:314px; height:60px; border-radius:30px"></i>
+        </div>
+      </div>
+
+      <div id="s01-loader" class="clip" data-start="0" data-duration="3.8" data-track-index="2" data-layout-ignore>
+        <svg id="s01-screen" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="s01-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+              <rect x="0" y="0" width="1920" height="1080" fill="#fff" />
+              <rect id="s01-hole" x="960" y="540" width="0" height="0" rx="24" fill="#000" />
+            </mask>
+          </defs>
+          <rect x="0" y="0" width="1920" height="1080" fill="#6B4A9E" mask="url(#s01-mask)" />
+          <rect id="s01-line" x="908" y="488" width="104" height="104" rx="24" fill="none" stroke="#E2D8F0" stroke-width="3" opacity="0" />
+        </svg>
+        <div id="s01-lock">
+          <div id="s01-row">
+            <div class="sf-badge" id="s01-badge">
+              <div id="s01-glyph">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g transform="translate(3 3) scale(.8125)" fill="none" stroke="#6B4A9E" stroke-linecap="round"><circle cx="13.5" cy="13.5" r="9" stroke-width="2.6"/><path d="M20.2 20.2L27 27" stroke-width="3.2"/></g><g transform="translate(3 3) scale(.8125)" fill="#6B4A9E"><rect x="8.6" y="9.4" width="9.8" height="2.2" rx="1.1"/><rect x="8.6" y="12.4" width="7.4" height="2.2" rx="1.1"/><rect x="8.6" y="15.4" width="4.8" height="2.2" rx="1.1"/></g></svg>
+              </div>
+            </div>
+            <div id="s01-word"><span id="s01-k0">I</span><span id="s01-k1">m</span><span id="s01-k2">p</span><span id="s01-k3">a</span><span id="s01-k4">c</span><span id="s01-k5">t</span><span id="s01-k6">L</span><span id="s01-k7">e</span><span id="s01-k8">n</span><span id="s01-k9">s</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // the study pages: drawn once from the page number, so every render is identical
+      const W = [0.94, 0.8, 0.97, 0.62, 0.88, 0.71, 0.96, 0.84, 0.55];
+      const page = (n) => {
+        let s = `<i class="t" style="width:${90 + (n * 37) % 80}px"></i>`, y = 54, k = 0;
+        const table = n % 3 === 1 ? 118 + (n * 23) % 60 : -1;       // every third page carries an LOS-style table
+        while (y < 282) {
+          if (table > 0 && y >= table && y < table + 126) { s += `<i class="tb" style="top:${table}px"></i>`; y = table + 132; continue; }
+          s += `<i class="l" style="top:${y}px; width:${Math.round(204 * W[(n + k) % W.length])}px"></i>`;
+          y += (++k % 5 === 0) ? 28 : 15;                             // a paragraph break every five lines
+        }
+        return `<div class="s01-pg">${s}<i class="n"></i></div>`;
+      };
+      for (let c = 0; c < 3; c++) {
+        let h = "";
+        for (let p = 0; p < 8; p++) h += page(c * 8 + p);
+        document.getElementById("s01-col" + c).innerHTML = h;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const loaderEase = (() => { const B = (a, b, t) => 3*a*(1-t)*(1-t)*t + 3*b*(1-t)*t*t + t*t*t; return p => { let lo = 0, hi = 1, t = p; for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (B(.6, 0, t) < p) lo = t; else hi = t; } return B(0, 1, t); }; })();
+      const E = loaderEase;
+      const clip = (x, w) => `inset(488px ${1920 - x - w}px 488px ${x}px round 24px)`;
+      const pop = (sel, at) => tl.fromTo(sel, { scale: 0.86, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.6)" }, at);
+      const rise = (a, b, at) => {
+        tl.fromTo(a, { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, at);
+        tl.fromTo(b, { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, at + 4 * F);
+      };
+
+      // 0–0.8 the light square grows from a dot (already there on frame 0, so the film never opens on a bare field); the lens rolls up inside it
+      tl.fromTo("#s01-badge", { scale: 0.12 }, { scale: 1, duration: 0.8, ease: E }, 0);
+      tl.fromTo("#s01-glyph", { yPercent: 100, rotation: 70, opacity: 0 }, { yPercent: 0, rotation: 0, opacity: 1, duration: 0.65, ease: E }, 0.25);
+
+      // 0.9–1.7 an outline opens to the right into a pill (badge + wordmark, centred); letters rise in a wave
+      tl.fromTo("#s01-line", { opacity: 0 }, { opacity: 1, duration: 4 * F, ease: "power1.out" }, 0.9);
+      tl.fromTo("#s01-line", { attr: { x: 908, width: 104 } }, { attr: { x: 682, width: 556 }, duration: 0.8, ease: E }, 0.9);
+      tl.fromTo("#s01-lock", { clipPath: clip(908, 104) }, { clipPath: clip(682, 556), duration: 0.8, ease: E }, 0.9);
+      tl.fromTo("#s01-row", { x: 0 }, { x: -226, duration: 0.8, ease: E }, 0.9);
+      for (let i = 0; i < 10; i++) {
+        tl.fromTo("#s01-k" + i, { yPercent: 100 + i * 40 }, { yPercent: 0, duration: 0.58, ease: E }, 0.9 + i * 0.02);
+      }
+
+      // 1.7–2.0 the pill narrows from the left, cropping the square away; the wordmark ends centred
+      tl.fromTo("#s01-line", { attr: { x: 682, width: 556 } }, { attr: { x: 732, width: 456 }, duration: 0.3, ease: E, immediateRender: false }, 1.7);
+      tl.fromTo("#s01-lock", { clipPath: clip(682, 556) }, { clipPath: clip(732, 456), duration: 0.3, ease: E, immediateRender: false }, 1.7);
+      tl.fromTo("#s01-row", { x: -226 }, { x: -276, duration: 0.3, ease: E, immediateRender: false }, 1.7);
+      // the crop alone leaves a light sliver near its end: the square fades out under it
+      tl.fromTo("#s01-badge", { opacity: 1 }, { opacity: 0, duration: 0.18, ease: "power1.in", immediateRender: false }, 1.7);
+
+      // 2.0–3.8 the pill becomes the window onto the study
+      tl.set("#s01-hole", { attr: { x: 732, y: 488, width: 456, height: 104 } }, 2);
+      tl.to("#s01-hole", { attr: { x: -24, y: -24, width: 1968, height: 1128 }, duration: 1.8, ease: E }, 2);
+      tl.to("#s01-line", { attr: { x: -24, y: -24, width: 1968, height: 1128 }, duration: 1.8, ease: E }, 2);
+      tl.fromTo("#s01-lock", { opacity: 1 }, { opacity: 0, duration: 0.9, ease: E }, 2);
+      // light letters cannot be read on the light ground: the wordmark is ink from the window's first frame
+      tl.set("#s01-word", { color: "#18202B" }, 2);
+
+      // the pages scroll past the whole time, then slow to a stop (same speed at the hand-over: 1600/4.6 = 2 * 278/1.6 px/s);
+      // they fade in as the window grows, so the wordmark never sits on them
+      tl.fromTo("#s01-cols", { y: 300 }, { y: -1300, duration: 4.6, ease: "none" }, 0);
+      tl.fromTo("#s01-cols", { y: -1300 }, { y: -1578, duration: 1.6, ease: "power2.out", immediateRender: false }, 4.6);
+      tl.fromTo("#s01-cols", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 2.4);
+      tl.fromTo("#s01-cols", { opacity: 1 }, { opacity: 0.3, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 5.0);
+
+      // 2.2 headline A rises with the window (the loader's ease, as the reference), then the sub-line
+      tl.fromTo("#s01-a1", { yPercent: 110 }, { yPercent: 0, duration: 1.6, ease: E }, 2.2);
+      tl.fromTo("#s01-a2", { yPercent: 110 }, { yPercent: 0, duration: 1.6, ease: E }, 2.3);
+      // 2.8: six words need 2.3 s before the 5.2 exit
+      tl.fromTo("#s01-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 12 * F, ease: "power2.out" }, 2.8);
+      tl.to(["#s01-hla", "#s01-sub"], { opacity: 0, y: -20, duration: 8 * F, ease: "power2.in" }, 5.2);
+
+      // 5.4 headline B, 6.0 the empty one-page report pops in front of the study
+      rise("#s01-b1", "#s01-b2", 5.4);
+      pop("#s01-card", 6.0);
+
+      // exit 7.67–7.93: the headline leaves; the pages and the empty report hard-cut on the bar line (the reference's plates never fade)
+      tl.to("#s01-hlb", { opacity: 0, y: -20, duration: 8 * F, ease: "power2.in" }, 7.67);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

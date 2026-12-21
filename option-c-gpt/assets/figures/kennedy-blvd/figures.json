@@ -1,0 +1,6 @@
+[
+  {"file": "01-study-area-network", "w": 1999, "h": 1261, "title": "Study area model network and zones", "kind": "model plot", "attribution": "", "shows": "Cube highway network plot around Kennedy Blvd, Keller Rd and I-4, with labeled roads, TAZ centroid numbers and centroid connectors."},
+  {"file": "02-taz-revisions", "w": 1999, "h": 925, "title": "Existing versus revised TAZ structure", "kind": "model plot", "attribution": "", "shows": "Side-by-side Cube network plots near Kennedy Blvd comparing existing and revised zones, with changed or new TAZ centroids marked in red. The left pane is the existing zone structure; the right pane is the revised one, with new centroids 4869 to 4872."},
+  {"file": "03-existing-development", "w": 1932, "h": 1366, "title": "Existing Development Conditions", "kind": "report figure", "attribution": "Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community", "shows": "Aerial map of the Kennedy Blvd corridor with 18 numbered yellow polygons marking existing development parcels around Keller Rd, Lake Destiny Dr and Wymore Rd."},
+  {"file": "04-base-year-volumes", "w": 1998, "h": 1386, "title": "Base-year 2025 model volumes", "kind": "model plot", "attribution": "", "shows": "Cube network plot of the Kennedy Blvd study area with base-year daily model volumes labeled in blue on each road link."}
+]

@@ -1,0 +1,12 @@
+{
+  "name": "impactlens-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node hf.mjs check --json",
+    "review": "node hf.mjs snapshot --review",
+    "cues": "node sound/cues.mjs && node sound/cues.mjs --check",
+    "render": "node hf.mjs render -q delivery -o renders/impactlens-film.mp4",
+    "audio": "node hf.mjs audio renders/impactlens-film.mp4 --json"
+  }
+}

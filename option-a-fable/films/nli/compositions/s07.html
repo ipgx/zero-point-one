@@ -1,0 +1,97 @@
+<!-- s07 End card: the cursor clicks the badge, lime floods the frame, the visum-mcp lockup lands and holds. From the ShareFlow AI film's s10. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+    #root { position: absolute; inset: 0; }
+    #s07-ui { position: absolute; inset: 0; }
+    #s07-flood { position: absolute; inset: 0; background: var(--lime); }
+    #s07-lock { position: absolute; inset: 0; transform-origin: 960px 600px; }
+    #s07-badge { position: absolute; left: 894px; top: 474px; width: 132px; height: 132px; }
+    #s07-badge-pop, #s07-badge-hit { position: absolute; inset: 0; }
+    #s07-badge .face { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; }
+    #s07-badge .face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #s07-badge-a { background: var(--lime); box-shadow: 0 0 0 2px rgba(11, 31, 23, .14); }
+    #s07-badge-b { background: var(--ink); opacity: 0; }
+    #s07-word { position: absolute; left: 0; width: 1920px; top: 470px; height: 170px; text-align: center; white-space: nowrap;
+      font: 700 168px/170px Inter, sans-serif; letter-spacing: -.04em; color: var(--ink); }
+    #s07-word span { display: inline-block; }
+    #s07-tagm { position: absolute; left: 0; width: 1920px; top: 690px; height: 60px; overflow: hidden; text-align: center; }
+    #s07-tag { display: inline-block; font: 400 40px/56px Inter, sans-serif; letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
+    #s07-chips { position: absolute; left: 0; width: 1920px; top: 792px; display: flex; justify-content: center; gap: 18px; }
+    #s07-chips .sf-chip { height: 58px; padding: 0 26px; font-size: 28px; background: transparent; border-color: var(--ink); }
+    #s07-by { position: absolute; left: 0; width: 1920px; top: 900px; text-align: center; font: 400 30px/40px Inter, sans-serif; color: var(--ink); white-space: nowrap; }
+    #s07-cursor { left: 978px; top: 556px; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+    <div class="sf" id="s07-stage">
+      <div id="s07-ui" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <div id="s07-flood"></div>
+        <div id="s07-lock">
+          <div id="s07-badge">
+            <div id="s07-badge-pop">
+              <div id="s07-badge-hit">
+                <!-- the chat panel's circle mark (VISUM-MCP/chat/ui.html .mark) on the badge -->
+                <div class="face" id="s07-badge-a">
+                  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#0B1F17"/><circle cx="16" cy="16" r="2.9" fill="none" stroke="#C8F36A" stroke-width="1.4"/></svg>
+                </div>
+                <div class="face" id="s07-badge-b">
+                  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#C8F36A"/><circle cx="16" cy="16" r="2.9" fill="none" stroke="#0B1F17" stroke-width="1.4"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="s07-word"><span id="s07-c0">v</span><span id="s07-c1">i</span><span id="s07-c2">s</span><span id="s07-c3">u</span><span id="s07-c4">m</span><span id="s07-c5">-</span><span id="s07-c6">m</span><span id="s07-c7">c</span><span id="s07-c8">p</span></div>
+          <div id="s07-tagm"><span id="s07-tag">Natural language interface for PTV Visum</span></div>
+          <div id="s07-chips">
+            <div class="sf-chip" id="s07-k0">142 tools</div>
+            <div class="sf-chip" id="s07-k1">15 modules</div>
+            <div class="sf-chip" id="s07-k2">988 test cases</div>
+          </div>
+          <div id="s07-by">Parag Gupta, PTP, RSP1</div>
+        </div>
+        <div class="sf-cursor" id="s07-cursor"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const CLICK = 0.9;
+      // badge pops at the centre; it is on the cut's first frame (the reference waits 0.2 s on an empty ground)
+      tl.fromTo("#s07-badge-pop", { scale: 0.5, opacity: 1 }, { scale: 1, opacity: 1, duration: 14 * F, ease: "back.out(1.6)" }, 0);
+      // cursor glides in from bottom-right, clicks, then drifts away
+      tl.fromTo("#s07-cursor", { x: 520, y: 360, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 16 * F, ease: "power2.inOut" }, 0.3);
+      tl.fromTo("#s07-cursor", { scale: 1 }, { scale: 0.9, duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK);
+      tl.fromTo("#s07-cursor", { scale: 0.9 }, { scale: 1, duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK + 3 * F);
+      tl.fromTo("#s07-cursor", { x: 0, y: 0, opacity: 1 }, { x: 260, y: 220, opacity: 0, duration: 12 * F, ease: "power2.in", immediateRender: false }, 1.2);
+      // the badge reacts on the click frame
+      tl.fromTo("#s07-badge-hit", { scale: 1 }, { scale: 0.9, duration: 3 * F, ease: "power2.out" }, CLICK);
+      tl.fromTo("#s07-badge-hit", { scale: 0.9 }, { scale: 1, duration: 10 * F, ease: "back.out(2.4)", immediateRender: false }, CLICK + 3 * F);
+      // lime floods the frame from the badge
+      tl.fromTo("#s07-flood", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1120px at 960px 540px)", duration: 0.8, ease: "power3.inOut" }, CLICK);
+      // badge turns ink with a lime mark and settles at y 294
+      tl.fromTo("#s07-badge-b", { opacity: 0 }, { opacity: 1, duration: 3 * F, ease: "power2.out" }, CLICK + 2 * F);
+      tl.fromTo("#s07-badge-a", { opacity: 1 }, { opacity: 0, duration: 4 * F, ease: "none" }, CLICK + 8 * F);
+      tl.fromTo("#s07-badge", { y: 0 }, { y: -180, duration: 0.7, ease: "power3.inOut" }, 1.0);
+      // wordmark bounces in letter by letter
+      for (let i = 0; i < 9; i++) {
+        tl.fromTo(`#s07-c${i}`, { yPercent: 70, scale: 0.5, opacity: 0 }, { yPercent: 0, scale: 1, opacity: 1, duration: 10 * F, ease: "back.out(2)" }, 1.5 + i * 2 * F);
+      }
+      // tagline rises through its mask
+      tl.fromTo("#s07-tag", { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, 2.8);
+      // three chips pop, then the author line
+      ["#s07-k0", "#s07-k1", "#s07-k2"].forEach((id, i) => {
+        tl.fromTo(id, { scale: 0.86, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.6)" }, 3.4 + i * 9 * F);
+      });
+      tl.fromTo("#s07-by", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 10 * F, ease: "power2.out" }, 4.4);
+      // barely visible push keeps the hold alive; no exit, the film ends here
+      tl.fromTo("#s07-lock", { scale: 1 }, { scale: 1.02, duration: 3.6, ease: "none" }, 4.4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

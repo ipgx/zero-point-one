@@ -1,0 +1,446 @@
+/* ShareFlow AI interface animation (js/mock-shareflow.js): the app's dark theme, tokens from its css/app.css as the brief lists them.
+   Everything is sized in em under a root font-size in cqw, so the picture scales as one piece; a portrait stage (the phone shape)
+   gets the compact arrangement at the end of this file. Every selector starts with [data-mock="shareflow"]. */
+[data-mock="shareflow"] { background: #0d1411; }
+[data-mock="shareflow"] .sf {
+  --bd: #25332b; --mt: #8f9c8b; --fg: #e8eee2; --soft: #c3ccbe; --red: #ef6a7d; --lime: #c8f36a; --ink: #13200f;
+  --card: #141e19; --card2: #18241e; --input: #2b3a31; --glass: rgba(16, 25, 21, .86); --gb: rgba(120, 150, 120, .22);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sbw: 27cqw; --mapw: calc(100cqw - var(--sbw)); --maph: 100cqh;
+  --tw: min(var(--mapw), calc(var(--maph) * 1000 / 760));   /* width of the drawn box (viewBox 1000 x 760) */
+  --sw: max(1px, calc(var(--tw) * .0024));                  /* road width */
+  --fmin: 0px;                                              /* floor for small text, raised on the phone stage */
+  position: absolute; inset: 0; display: grid; grid-template-columns: var(--sbw) 1fr; overflow: hidden;
+  background: #0d1411; color: var(--fg); text-align: left; text-transform: none;
+  font: 400 1.1cqw/1.4 Inter, system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.005em;
+}
+[data-mock="shareflow"] :where(p, h3, small, b, u, em, i, span, div, section, aside, code, kbd) {
+  margin: 0; padding: 0; border: 0; font-size: inherit; font-family: inherit; font-style: normal; line-height: inherit;
+  letter-spacing: inherit; text-transform: inherit; text-decoration: none; color: inherit; background: none; max-width: none;
+}
+[data-mock="shareflow"] :where(b) { font-weight: 600; }
+[data-mock="shareflow"] :where(small) { font-size: max(var(--fmin), .86em); }
+[data-mock="shareflow"] :where(u) { text-decoration: underline; text-underline-offset: .2em; }
+[data-mock="shareflow"] .ic { display: inline-block; flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[data-mock="shareflow"] .red { color: var(--red); }
+[data-mock="shareflow"] .yel { color: #e9cf68; }
+[data-mock="shareflow"] .pill { display: inline-block; border: 1px solid var(--bd); background: var(--card2); border-radius: 2em; padding: .1em .55em; font-size: max(var(--fmin), .8em); font-weight: 500; color: var(--soft); white-space: nowrap; }
+[data-mock="shareflow"] :is(.hb, .cls) .v0 { background: #79aca0; }
+[data-mock="shareflow"] :is(.hb, .cls) .v1 { background: #b8db70; }
+[data-mock="shareflow"] :is(.hb, .cls) .v2 { background: #e9cf68; }
+[data-mock="shareflow"] :is(.hb, .cls) .v3 { background: #ed6075; }
+
+/* ── sidebar ── */
+[data-mock="shareflow"] .sb { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 0 1.1em; background: #101915; border-right: 1px solid var(--bd); overflow: hidden; }
+[data-mock="shareflow"] .brand { display: flex; align-items: center; gap: .65em; height: 4em; flex: none; }
+[data-mock="shareflow"] .brand > span { display: flex; flex-direction: column; line-height: 1.2; margin-right: auto; }
+[data-mock="shareflow"] .brand b { font-size: 1.08em; }
+[data-mock="shareflow"] .brand small { color: var(--soft); font-size: max(var(--fmin), .84em); }
+[data-mock="shareflow"] .brand .ic { color: var(--soft); width: 1.2em; margin-left: .5em; }
+[data-mock="shareflow"] .logo { display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: .55em; background: var(--lime); color: var(--ink); font-size: 1.15em; font-weight: 700; }
+[data-mock="shareflow"] .tabs { display: flex; flex: none; padding: .25em; border-radius: .7em; background: #16211b; }
+[data-mock="shareflow"] .tab { flex: auto; text-align: center; padding: .42em .2em; border-radius: .5em; font-size: max(var(--fmin), .9em); font-weight: 500; color: var(--soft); white-space: nowrap; transition: background-color .25s, color .25s; }
+[data-mock="shareflow"] :is([data-pane="explore"], [data-pane="inspect"]) .t-ex,
+[data-mock="shareflow"] [data-pane="scn"] .t-scn { background: #26342c; color: var(--fg); font-weight: 600; }
+[data-mock="shareflow"] .panes { position: relative; flex: 1; min-height: 0; margin-top: .9em; }
+[data-mock="shareflow"] .pane { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .7em; opacity: 0; translate: 1.6em 0; visibility: hidden;
+  transition: opacity .26s, translate .26s var(--ease), visibility 0s .26s; }
+[data-mock="shareflow"] :is([data-pane="explore"] .p-explore, [data-pane="inspect"] .p-inspect, [data-pane="scn"] .p-scn) { opacity: 1; translate: 0; visibility: visible; transition: opacity .26s, translate .26s var(--ease); }
+[data-mock="shareflow"] .field { display: flex; align-items: center; gap: .6em; height: 2.65em; flex: none; padding: 0 .8em; border: 1px solid var(--bd); border-radius: .7em; color: var(--mt); white-space: nowrap; overflow: hidden; }
+[data-mock="shareflow"] .field.sel { justify-content: space-between; color: var(--fg); font-weight: 500; }
+[data-mock="shareflow"] .sum { color: var(--soft); line-height: 1.65; }
+[data-mock="shareflow"] .sum span { margin-right: .5em; }
+[data-mock="shareflow"] .sum b { color: var(--fg); }
+[data-mock="shareflow"] .sum .red b { color: var(--red); }
+[data-mock="shareflow"] .sum small { color: var(--mt); }
+[data-mock="shareflow"] .lab { display: flex; align-items: center; justify-content: space-between; gap: .5em; font-weight: 500; color: var(--soft); margin-bottom: -.3em; }
+[data-mock="shareflow"] .lab > span:not(.pill) { font-weight: 400; color: var(--mt); font-size: max(var(--fmin), .88em); }
+[data-mock="shareflow"] .lens3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; }
+[data-mock="shareflow"] .lc { display: flex; flex-direction: column; align-items: center; gap: .1em; padding: .55em .25em .5em; border: 1px solid var(--bd); border-radius: .7em; background: var(--card); text-align: center; line-height: 1.25; transition: border-color .25s, background-color .25s; }
+[data-mock="shareflow"] .lc .ic { width: 2em; height: 2em; padding: .4em; margin-bottom: .2em; border: 1px solid #3a4a40; border-radius: 50%; color: var(--fg); transition: background-color .25s, color .25s; }
+[data-mock="shareflow"] .lc b { font-size: max(var(--fmin), .92em); }
+[data-mock="shareflow"] .lc small { font-size: max(var(--fmin), .76em); color: var(--mt); }
+[data-mock="shareflow"]:is(.step-grab, .step-lres) .lc-cap { border-color: var(--lime); background: rgba(200, 243, 106, .07); }
+[data-mock="shareflow"]:is(.step-grab, .step-lres) .lc-cap .ic { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+[data-mock="shareflow"] .track { position: relative; display: block; height: .3em; margin: .55em .45em .45em; border-radius: 1em; background: var(--input); }
+[data-mock="shareflow"] .track i { position: absolute; left: 0; top: 0; bottom: 0; width: 21%; border-radius: 1em; background: var(--lime); }
+[data-mock="shareflow"] .track i::after { content: ""; position: absolute; right: -.55em; top: 50%; width: 1.1em; height: 1.1em; translate: 0 -50%; border-radius: 50%; background: #0d1411; border: .2em solid var(--lime); }
+[data-mock="shareflow"] .ticks { display: flex; justify-content: space-between; font-size: max(var(--fmin), .74em); color: var(--mt); }
+[data-mock="shareflow"] .swap { position: relative; min-height: 5.6em; }
+[data-mock="shareflow"] .hint { padding: .6em .8em; border: 1px dashed var(--bd); border-radius: .7em; color: var(--mt); font-size: max(var(--fmin), .88em); transition: opacity .25s; }
+[data-mock="shareflow"] kbd { display: inline-block; padding: 0 .35em; border: 1px solid var(--bd); border-radius: .3em; font-size: max(var(--fmin), .9em); }
+[data-mock="shareflow"] .lres { position: absolute; inset: 0; padding: .5em .7em; border: 1px solid var(--bd); border-radius: .7em; background: var(--card); opacity: 0; translate: 0 .5em; transition: opacity .26s, translate .26s var(--ease); }
+[data-mock="shareflow"] .lres p { font-size: max(var(--fmin), .9em); color: var(--soft); margin-bottom: .2em; }
+[data-mock="shareflow"] .lres p b { color: var(--fg); margin-right: .3em; }
+[data-mock="shareflow"] .lres div { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+[data-mock="shareflow"] .lres span { display: flex; flex-direction: column; line-height: 1.25; }
+[data-mock="shareflow"] .lres small { color: var(--mt); font-size: max(var(--fmin), .76em); }
+[data-mock="shareflow"] .lres span b { font-size: 1.1em; }
+[data-mock="shareflow"].step-lres .lres { opacity: 1; translate: 0; }
+[data-mock="shareflow"].step-lres .hint { opacity: 0; }
+[data-mock="shareflow"] .hist { display: flex; flex-direction: column; height: 5em; flex: none; padding: .55em .65em .1em; border: 1px solid var(--bd); border-radius: .7em; }
+[data-mock="shareflow"] .hb { display: flex; align-items: flex-end; gap: 1px; flex: 1; padding: 0 .45em; }
+[data-mock="shareflow"] .hb i { flex: 1; border-radius: 1px 1px 0 0; }
+[data-mock="shareflow"] .track.two { margin-top: .5em; }
+[data-mock="shareflow"] .track.two i { width: 100%; background: #d9e0d4; }
+[data-mock="shareflow"] .track.two i::before, [data-mock="shareflow"] .track.two i::after { content: ""; position: absolute; top: 50%; width: 1.05em; height: 1.05em; translate: 0 -50%; border-radius: 50%; background: #0d1411; border: .18em solid #e8eee2; }
+[data-mock="shareflow"] .track.two i::before { left: -.5em; }
+[data-mock="shareflow"] .cls { display: flex; flex-wrap: wrap; gap: .35em; }
+[data-mock="shareflow"] .cls span { display: inline-flex; align-items: center; gap: .4em; padding: .18em .6em; border: 1px solid var(--bd); border-radius: 2em; font-size: max(var(--fmin), .84em); font-weight: 500; }
+[data-mock="shareflow"] .cls i { width: .55em; height: .55em; border-radius: 50%; }
+[data-mock="shareflow"] .sbf { display: flex; justify-content: space-between; align-items: center; height: 2.9em; flex: none; margin: .5em -1.1em 0; padding: 0 1.1em; border-top: 1px solid var(--bd); background: #101915; font-size: max(var(--fmin), .86em); color: var(--soft); position: relative; }
+
+/* inspector */
+[data-mock="shareflow"] .back { display: flex; align-items: center; gap: .5em; font-weight: 500; }
+[data-mock="shareflow"] .back span { margin-left: auto; color: var(--mt); font-size: max(var(--fmin), .86em); }
+[data-mock="shareflow"] .back b { padding: 0 .3em; color: var(--soft); font-weight: 400; }
+[data-mock="shareflow"] .tags { display: flex; gap: .35em; }
+[data-mock="shareflow"] .tags span { padding: .14em .55em; border: 1px solid var(--bd); border-radius: 2em; background: var(--card2); font-size: max(var(--fmin), .82em); font-weight: 500; white-space: nowrap; }
+[data-mock="shareflow"] .tags .bad { color: var(--red); background: rgba(239, 106, 125, .12); border-color: rgba(239, 106, 125, .32); }
+[data-mock="shareflow"] .pane h3 { font-size: 1.6em; font-weight: 600; line-height: 1.12; letter-spacing: -.02em; }
+[data-mock="shareflow"] .ft { display: flex; align-items: center; justify-content: space-between; padding: .5em .8em; border-radius: .7em; background: var(--card2); font-weight: 600; }
+[data-mock="shareflow"] .ft span { display: flex; flex-direction: column; line-height: 1.25; }
+[data-mock="shareflow"] .ft span:last-child { text-align: right; }
+[data-mock="shareflow"] .ft small { font-size: max(var(--fmin), .7em); letter-spacing: .08em; text-transform: uppercase; color: var(--mt); font-weight: 500; }
+[data-mock="shareflow"] .ft i, [data-mock="shareflow"] .vcn i { color: var(--lime); }
+[data-mock="shareflow"] .vcc { padding: .55em .8em .7em; border: 1px solid var(--bd); border-radius: .7em; }
+[data-mock="shareflow"] .vcn { display: flex; align-items: flex-end; gap: .6em; }
+[data-mock="shareflow"] .vcn span { display: flex; flex-direction: column; line-height: 1.15; }
+[data-mock="shareflow"] .vcn small { color: var(--soft); font-size: max(var(--fmin), .8em); }
+[data-mock="shareflow"] .vcn b { font-size: 1.9em; font-weight: 500; color: var(--red); }
+[data-mock="shareflow"] .vcn i { padding-bottom: .3em; }
+[data-mock="shareflow"] .vcn em { align-self: flex-start; margin-left: auto; padding: .1em .5em; border-radius: 2em; background: rgba(239, 106, 125, .14); color: var(--red); font-size: max(var(--fmin), .82em); font-weight: 500; white-space: nowrap; }
+[data-mock="shareflow"] .vbar { position: relative; display: block; height: .45em; margin-top: .6em; border-radius: 1em;
+  background: linear-gradient(90deg, #79aca0 0 23.8%, #b8db70 0 35.7%, #e9cf68 0 47.6%, #ed6075 0); }
+[data-mock="shareflow"] .vbar i, [data-mock="shareflow"] .vbar::after { content: ""; position: absolute; top: -.25em; bottom: -.25em; width: .2em; border-radius: 1em; background: #e8eee2; }
+[data-mock="shareflow"] .vbar i { left: 58.6%; opacity: .6; }
+[data-mock="shareflow"] .vbar::after { left: 90%; }
+[data-mock="shareflow"] .t2, [data-mock="shareflow"] .t4 { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
+[data-mock="shareflow"] .tile { display: flex; flex-direction: column; padding: .45em .7em; border: 1px solid var(--bd); border-radius: .7em; background: var(--card); line-height: 1.3; }
+[data-mock="shareflow"] .tile small { color: var(--soft); font-size: max(var(--fmin), .8em); white-space: nowrap; }
+[data-mock="shareflow"] .tile b { font-size: 1.06em; }
+[data-mock="shareflow"] .t4 .tile b { font-size: 1.42em; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
+[data-mock="shareflow"] .t4 .tile b em { font-size: max(var(--fmin), .6em); font-weight: 400; color: var(--soft); letter-spacing: 0; }
+[data-mock="shareflow"] .t4 .tile small + b + small { color: var(--mt); }
+[data-mock="shareflow"] .k { opacity: 0; scale: .92; transition: opacity .25s, scale .25s var(--ease); }
+[data-mock="shareflow"].step-k1 .k1, [data-mock="shareflow"].step-k2 .k2, [data-mock="shareflow"].step-k3 .k3, [data-mock="shareflow"].step-k4 .k4 { opacity: 1; scale: 1; }
+[data-mock="shareflow"] .corr { align-self: flex-start; padding: .5em 1.2em; border-radius: .7em; background: var(--lime); color: var(--ink); font-weight: 600; }
+[data-mock="shareflow"] .perf { justify-content: flex-start; }
+[data-mock="shareflow"] .perf u { margin-left: auto; font-weight: 400; font-size: max(var(--fmin), .86em); color: var(--fg); }
+[data-mock="shareflow"].step-pop .perf u { color: var(--lime); }
+
+/* scenarios */
+[data-mock="shareflow"] .eyebrow { font-size: max(var(--fmin), .88em); font-weight: 500; color: var(--soft); margin-bottom: -.5em; }
+[data-mock="shareflow"] .p-scn h3 { font-size: 1.42em; line-height: 1.18; }
+[data-mock="shareflow"] .pot { display: flex; flex-direction: column; gap: .4em; padding: .65em .8em; border: 1px solid var(--bd); border-radius: .8em; background: var(--card); }
+[data-mock="shareflow"] .pot .pt { display: flex; justify-content: space-between; }
+[data-mock="shareflow"] .pot .pt span { display: flex; flex-direction: column; line-height: 1.2; }
+[data-mock="shareflow"] .pot .pt span:last-child { align-items: flex-end; }
+[data-mock="shareflow"] .pot small { color: var(--soft); font-size: max(var(--fmin), .82em); }
+[data-mock="shareflow"] .pot em { padding: 0 .3em; border: 1px solid var(--bd); border-radius: .3em; font-size: max(var(--fmin), .85em); text-transform: uppercase; }
+[data-mock="shareflow"] .pot .pt b { font-size: 1.75em; letter-spacing: -.03em; }
+[data-mock="shareflow"] .pot .dim { color: var(--mt); }
+[data-mock="shareflow"] .pbar, [data-mock="shareflow"] .zbar, [data-mock="shareflow"] .cbar, [data-mock="shareflow"] .abar { display: block; height: .42em; border-radius: 1em; background: var(--input); overflow: hidden; }
+[data-mock="shareflow"] .pbar i { display: block; width: 41%; height: 100%; border-radius: 1em; background: var(--lime); }
+[data-mock="shareflow"] .stack { position: relative; flex: 1; }
+[data-mock="shareflow"] .pre, [data-mock="shareflow"] .post { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .6em; transition: opacity .3s, translate .3s var(--ease); }
+[data-mock="shareflow"] .post { opacity: 0; translate: 0 1em; }
+[data-mock="shareflow"].step-results .pre { opacity: 0; translate: 0 -1em; }
+[data-mock="shareflow"].step-results .post { opacity: 1; translate: 0; }
+[data-mock="shareflow"] .zc4 { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
+[data-mock="shareflow"] .zc { display: flex; flex-direction: column; padding: .45em .65em .55em; border: 1px solid var(--bd); border-radius: .7em; background: var(--card); line-height: 1.3; }
+[data-mock="shareflow"] .zc p { display: flex; align-items: center; gap: .4em; font-weight: 600; font-size: max(var(--fmin), .92em); }
+[data-mock="shareflow"] .zc p i, [data-mock="shareflow"] .potc i { display: inline-block; width: .55em; height: .55em; border-radius: 50%; }
+[data-mock="shareflow"] .zc .zv { font-size: 1.32em; }
+[data-mock="shareflow"] .zc small { color: var(--soft); font-size: max(var(--fmin), .78em); }
+[data-mock="shareflow"] .zbar { height: .26em; margin-top: .35em; }
+[data-mock="shareflow"] .zbar i, [data-mock="shareflow"] .abar i { display: block; height: 100%; border-radius: 1em; }
+[data-mock="shareflow"] .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); padding: .2em; border-radius: .7em; background: #16211b; }
+[data-mock="shareflow"] .seg3 span { padding: .45em 0; border-radius: .5em; text-align: center; font-size: max(var(--fmin), .9em); color: var(--soft); white-space: nowrap; transition: background-color .3s, color .3s, box-shadow .3s; }
+[data-mock="shareflow"].step-strat .s-val { background: #0d1411; color: var(--fg); font-weight: 600; box-shadow: 0 0 0 1px var(--bd); }
+[data-mock="shareflow"] .desc { font-size: max(var(--fmin), .86em); color: var(--soft); }
+[data-mock="shareflow"] .run { padding: .6em; border-radius: .7em; background: var(--lime); color: var(--ink); font-weight: 600; text-align: center; }
+[data-mock="shareflow"].step-press .run { animation: shareflow-press .35s; }
+[data-mock="shareflow"] .res .tile b { font-size: 1.5em; }
+[data-mock="shareflow"] .res .lime b { color: var(--lime); }
+[data-mock="shareflow"] .cmp { display: flex; flex-direction: column; gap: .5em; }
+[data-mock="shareflow"] .cr { display: grid; grid-template-columns: 1fr auto; row-gap: .2em; font-size: max(var(--fmin), .92em); }
+[data-mock="shareflow"] .cr small { color: var(--mt); font-weight: 400; }
+[data-mock="shareflow"] .cbar { grid-column: 1 / -1; height: .38em; }
+[data-mock="shareflow"] .cbar i { display: block; height: 100%; border-radius: 1em; background: #79aca0; transform-origin: left; scale: 0 1; transition: scale .5s var(--ease); }
+[data-mock="shareflow"] .cr.best .cbar i { background: var(--lime); }
+[data-mock="shareflow"].step-compare .cbar i { scale: 1 1; }
+[data-mock="shareflow"] .cr:nth-child(2) .cbar i { transition-delay: .15s; }
+[data-mock="shareflow"] .cr:nth-child(3) .cbar i { transition-delay: .3s; }
+
+/* ── map ── */
+[data-mock="shareflow"] .map { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #14201c, #0f1916 75%); }
+[data-mock="shareflow"] .tilt { position: absolute; left: 50%; top: 50%; width: var(--tw); aspect-ratio: 1000 / 760; translate: -50% -50%;
+  transform-origin: 50% 60%; transform-style: preserve-3d; transition: transform 1s var(--ease); }
+[data-mock="shareflow"].step-tilt .tilt { transform: perspective(calc(var(--tw) * 1.4)) rotateX(46deg) scale(.96); }
+[data-mock="shareflow"] .world-svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+[data-mock="shareflow"] .world { transition: transform 1.1s var(--ease); }
+[data-mock="shareflow"] .cty { fill: rgba(200, 243, 106, .03); stroke: var(--lime); stroke-width: 1px; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; opacity: .75; }
+[data-mock="shareflow"] .casing { fill: none; stroke: #09110e; stroke-width: calc(var(--sw) * 1.55); stroke-opacity: .85; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke-width 1s var(--ease); }
+[data-mock="shareflow"] .roads path { fill: none; stroke: #4a5650; stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  transition: stroke .4s var(--d), stroke-width 1s var(--ease); }
+[data-mock="shareflow"] .roads { transition: opacity .5s; }
+[data-mock="shareflow"] :is([data-view="lens"], [data-view="reams"]) { --sw: max(2px, calc(var(--tw) * .0058)); }
+[data-mock="shareflow"] [data-color="vc"] .roads .v0, [data-mock="shareflow"] [data-color="los"] .roads .lA, [data-mock="shareflow"] [data-color="aadt"] .roads .a0 { stroke: #79aca0; }
+[data-mock="shareflow"] [data-color="vc"] .roads .v1, [data-mock="shareflow"] [data-color="los"] .roads .lC, [data-mock="shareflow"] [data-color="aadt"] .roads .a1 { stroke: #b8db70; }
+[data-mock="shareflow"] [data-color="vc"] .roads .v2, [data-mock="shareflow"] [data-color="los"] .roads .lD, [data-mock="shareflow"] [data-color="aadt"] .roads .a2 { stroke: #e9cf68; }
+[data-mock="shareflow"] [data-color="vc"] .roads .v3, [data-mock="shareflow"] [data-color="los"] .roads .lF, [data-mock="shareflow"] [data-color="aadt"] .roads .a4 { stroke: #ed6075; }
+[data-mock="shareflow"] [data-color="los"] .roads .lB { stroke: #91c4a0; }
+[data-mock="shareflow"] [data-color="los"] .roads .lE, [data-mock="shareflow"] [data-color="aadt"] .roads .a3 { stroke: #ed985a; }
+[data-mock="shareflow"] [data-color="zone"] .roads .z1 { stroke: #8bb5e0; }
+[data-mock="shareflow"] [data-color="zone"] .roads .z2 { stroke: #d1b8ed; }
+[data-mock="shareflow"] [data-color="zone"] .roads .z3 { stroke: #eab270; }
+[data-mock="shareflow"] [data-color="zone"] .roads .z4 { stroke: #a6ce72; }
+
+/* scenario walls: a stack of drop shadows lifts each line into a wall (offsets double, so 4 shadows make 15 steps) */
+[data-mock="shareflow"] .w { --u: calc(var(--tw) * -.0012 * var(--h)); --c: #d65468; fill: none; stroke: #ed6075; stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 0;
+  filter: drop-shadow(0 0 0 var(--c)) drop-shadow(0 0 0 var(--c)) drop-shadow(0 0 0 var(--c)) drop-shadow(0 0 0 var(--c));
+  transition: opacity .3s, filter .9s var(--ease), stroke .5s; }
+[data-mock="shareflow"].step-walls .roads { opacity: .4; }
+[data-mock="shareflow"].step-walls .w { opacity: .95; filter: drop-shadow(0 var(--u) 0 var(--c)) drop-shadow(0 calc(var(--u) * 2) 0 var(--c)) drop-shadow(0 calc(var(--u) * 4) 0 var(--c)) drop-shadow(0 calc(var(--u) * 8) 0 var(--c)); }
+[data-mock="shareflow"].step-funded .w1 { --c: #5f9084; --u: 0px; stroke: #79aca0; }
+[data-mock="shareflow"].step-funded .w2 { --c: #c9ad4c; --u: calc(var(--tw) * -.0005 * var(--h)); stroke: #e9cf68; }
+
+/* selected segment */
+[data-mock="shareflow"] .selg { opacity: 0; transition: opacity .3s; }
+[data-mock="shareflow"].step-sel .selg { opacity: 1; }
+[data-mock="shareflow"] .s-case, [data-mock="shareflow"] .s-line { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+[data-mock="shareflow"] .s-case { stroke: #f2f0e8; stroke-width: calc(var(--sw) * 2.5); }
+[data-mock="shareflow"] .s-line { stroke: #ed6075; stroke-width: calc(var(--sw) * 1.6); transition: stroke .5s; }
+[data-mock="shareflow"].step-edited .s-line { stroke: #e9cf68; }
+[data-mock="shareflow"] .chev { fill: none; stroke: #fff; stroke-width: max(1px, calc(var(--tw) * .0019)); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+[data-mock="shareflow"] .node { fill: #f0a030; stroke: #1b160c; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+
+/* lens */
+[data-mock="shareflow"] .lens { opacity: 0; transition: opacity .3s; }
+[data-mock="shareflow"].step-ring .lens { opacity: 1; }
+[data-mock="shareflow"] .dim { fill: rgba(4, 9, 7, .48); }
+[data-mock="shareflow"] .ring { fill: rgba(200, 243, 106, .06); stroke: var(--lime); stroke-width: 1.5px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 5px rgba(200, 243, 106, .55));
+  transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .3s var(--ease); }
+[data-mock="shareflow"].step-ring .ring { scale: 1; }
+[data-mock="shareflow"] .ring1 { fill: none; stroke: rgba(232, 238, 226, .35); stroke-width: 1px; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+[data-mock="shareflow"] .hub { fill: var(--lime); stroke: #0d1411; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+[data-mock="shareflow"] .rb { stroke-width: 9px; filter: drop-shadow(0 0 1.5px #050a08); stroke-linecap: round; stroke-dasharray: var(--len) 999; stroke-dashoffset: var(--len); transition: stroke-dashoffset .22s var(--ease); }
+[data-mock="shareflow"] .rb.b1 { transition-delay: .08s; }
+[data-mock="shareflow"] .rb.b2 { transition-delay: .16s; }
+[data-mock="shareflow"].step-rim .rb { stroke-dashoffset: 0; }
+[data-mock="shareflow"] .rb.v0 { stroke: #79aca0; opacity: .7; }
+[data-mock="shareflow"] .rb.v1 { stroke: #b8db70; opacity: .7; }
+[data-mock="shareflow"] .rb.v2 { stroke: #e9cf68; opacity: .7; }
+[data-mock="shareflow"] .rb.v3 { stroke: #ed6075; }
+
+/* labels on the map (positions in percent of the drawn box) */
+[data-mock="shareflow"] .lbl { position: absolute; translate: -50% -50%; white-space: nowrap; font-size: max(var(--fmin), .86em); font-weight: 500; opacity: 0; transition: opacity .25s;
+  text-shadow: 0 0 .25em #0d1411, 0 0 .5em #0d1411, 0 0 .8em #0d1411; }
+[data-mock="shareflow"].step-rim .l-bar { opacity: 1; transition-delay: .2s; }
+[data-mock="shareflow"] .l-bar { font-weight: 600; }
+[data-mock="shareflow"] .l-mi { padding: .05em .55em; border: 1px solid rgba(200, 243, 106, .5); border-radius: 2em; background: #0d1411; font-size: max(var(--fmin), .8em); font-weight: 600; text-shadow: none; }
+[data-mock="shareflow"].step-rim .l-mi { opacity: 1; }
+[data-mock="shareflow"] .l-head { translate: -50% -100%; padding: .45em .75em; border: 1px solid var(--gb); border-radius: .7em; background: var(--glass); text-shadow: none; line-height: 1.4; }
+[data-mock="shareflow"] .l-head p { display: flex; align-items: center; gap: .3em; }
+[data-mock="shareflow"] .l-head p i { width: .55em; height: .55em; margin-right: .2em; border-radius: 50%; background: var(--red); }
+[data-mock="shareflow"] .l-head small { color: var(--soft); font-size: max(var(--fmin), .84em); }
+[data-mock="shareflow"].step-head .l-head { opacity: 1; }
+[data-mock="shareflow"] .l-road b, [data-mock="shareflow"] .l-reams em { color: var(--lime); font-weight: 600; }
+[data-mock="shareflow"] .l-road { translate: 0 -50%; }
+[data-mock="shareflow"] [data-view="lens"] .l-road { opacity: 1; transition-delay: .9s; }
+[data-mock="shareflow"] .l-reams { translate: -50% -100%; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+[data-mock="shareflow"] .l-reams small { color: var(--soft); font-size: max(var(--fmin), .84em); }
+[data-mock="shareflow"].step-sel .l-reams { opacity: 1; transition-delay: .3s; }
+[data-mock="shareflow"] .potc { position: absolute; translate: -50% -100%; display: flex; flex-direction: column; padding: .25em .6em .3em; border: 1px solid var(--gb); border-radius: .6em; background: var(--glass); line-height: 1.2;
+  opacity: 0; transform-origin: 50% 100%; transition: opacity .3s, transform 1s var(--ease); }
+[data-mock="shareflow"] .potc small { display: flex; align-items: center; gap: .35em; font-size: max(var(--fmin), .7em); letter-spacing: .07em; text-transform: uppercase; color: var(--soft); font-weight: 500; }
+[data-mock="shareflow"] .potc b { font-size: 1.05em; }
+[data-mock="shareflow"].step-tilt .potc { transform: rotateX(-46deg); }
+[data-mock="shareflow"].step-walls .potc { opacity: 1; }
+
+/* map overlays */
+[data-mock="shareflow"] .ttl { position: absolute; left: 1.3em; top: 1em; line-height: 1.2; }
+[data-mock="shareflow"] .ttl > b { font-size: 1.85em; font-weight: 500; letter-spacing: -.025em; }
+[data-mock="shareflow"] .ttl p { display: flex; align-items: center; gap: .6em; margin-top: .15em; }
+[data-mock="shareflow"] .sub { font-weight: 600; font-size: max(var(--fmin), .96em); }
+[data-mock="shareflow"] .ttl .pill { background: var(--glass); border-color: var(--gb); color: var(--fg); font-weight: 600; }
+[data-mock="shareflow"] .ai { position: absolute; top: 1.15em; left: 35%; width: 44%; height: 3.1em; display: flex; align-items: center; gap: .6em; padding: 0 .35em 0 1em;
+  border: 1px solid var(--gb); border-radius: 2em; background: var(--glass); color: var(--soft); white-space: nowrap; transition: border-color .3s, opacity .3s; }
+[data-mock="shareflow"] .ai > .ic:first-child { color: var(--lime); }
+[data-mock="shareflow"] .ph, [data-mock="shareflow"] .q { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+[data-mock="shareflow"] .q { display: none; color: var(--fg); }
+[data-mock="shareflow"].step-typing .ph { display: none; }
+[data-mock="shareflow"].step-typing .q { display: block; }
+[data-mock="shareflow"].step-typing .ai { border-color: rgba(200, 243, 106, .45); }
+[data-mock="shareflow"] .send { display: grid; place-items: center; flex: none; width: 2.35em; height: 2.35em; border-radius: 50%; background: #a9c95c; color: var(--ink); }
+[data-mock="shareflow"].step-send .send { animation: shareflow-press .35s; background: var(--lime); }
+[data-mock="shareflow"] .ans { position: absolute; top: 4.85em; left: 35%; width: 30em; padding: .75em .9em .5em; border: 1px solid var(--gb); border-radius: .9em; background: #111a16;
+  opacity: 0; translate: 0 -.6em; transition: opacity .26s, translate .26s var(--ease); }
+[data-mock="shareflow"].step-answer .ans { opacity: 1; translate: 0; }
+[data-mock="shareflow"] .say { margin-bottom: .55em; font-size: max(var(--fmin), .96em); }
+[data-mock="shareflow"] .ah { display: flex; flex-direction: column; margin-bottom: .3em; line-height: 1.3; }
+[data-mock="shareflow"] .ah small, [data-mock="shareflow"] .an small, [data-mock="shareflow"] .cov small { color: var(--soft); font-size: max(var(--fmin), .8em); }
+[data-mock="shareflow"] .ar { display: grid; grid-template-columns: 1.7em 1fr auto; column-gap: .5em; row-gap: .25em; align-items: center; padding: .4em 0; border-top: 1px solid var(--bd); line-height: 1.25; }
+[data-mock="shareflow"] .rk { color: var(--mt); font-size: max(var(--fmin), .82em); }
+[data-mock="shareflow"] .an, [data-mock="shareflow"] .cov { display: flex; flex-direction: column; }
+[data-mock="shareflow"] .cov { text-align: right; }
+[data-mock="shareflow"] .abar { grid-column: 2 / -1; height: .3em; }
+[data-mock="shareflow"] .abar i { transform-origin: left; scale: 0 1; transition: scale .5s var(--ease) .2s; }
+[data-mock="shareflow"].step-answer .abar i { scale: 1 1; }
+[data-mock="shareflow"] .rt { position: absolute; top: 1.15em; right: 1em; display: flex; align-items: flex-start; gap: .6em; }
+[data-mock="shareflow"] .exp { display: flex; align-items: center; gap: .5em; height: 3.1em; padding: 0 1em; border: 1px solid var(--gb); border-radius: .8em; background: var(--glass); font-weight: 600; }
+[data-mock="shareflow"].step-export .exp { animation: shareflow-flash .7s 2; }
+[data-mock="shareflow"] .tools { display: flex; flex-direction: column; gap: .5em; }
+[data-mock="shareflow"] .tools i { display: grid; place-items: center; width: 2.9em; height: 2.9em; border: 1px solid var(--gb); border-radius: .75em; background: var(--glass); }
+[data-mock="shareflow"] .tools .ic { width: 1.15em; height: 1.15em; }
+[data-mock="shareflow"] .cmpss b { width: .45em; height: 1.25em; background: linear-gradient(#ef6a7d 50%, #e8eee2 0); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+[data-mock="shareflow"] .bl { position: absolute; left: 1.3em; bottom: 1em; display: flex; flex-direction: column; align-items: flex-start; gap: .55em; }
+[data-mock="shareflow"] .chips { display: flex; align-items: center; gap: .15em; padding: .28em; border: 1px solid var(--gb); border-radius: 2em; background: var(--glass); transition: opacity .3s; }
+[data-mock="shareflow"] .fc { display: inline-flex; align-items: center; gap: .45em; padding: .34em .75em; border-radius: 2em; font-size: max(var(--fmin), .92em); font-weight: 500; color: var(--soft); white-space: nowrap; transition: background-color .25s, color .25s; }
+[data-mock="shareflow"] .fc i { width: 1.15em; height: .36em; border-radius: 1em; background: linear-gradient(90deg, #79aca0, #b8db70, #e9cf68, #ed6075); opacity: .8; }
+[data-mock="shareflow"] :is([data-chip="vc"] .c-vc, [data-chip="los"] .c-los, [data-chip="aadt"] .c-aadt) { background: var(--lime); color: var(--ink); font-weight: 600; }
+[data-mock="shareflow"] .fc.all { margin-left: .2em; padding-left: .8em; border-left: 1px solid var(--bd); border-radius: 0 2em 2em 0; color: var(--fg); font-weight: 600; }
+[data-mock="shareflow"] .fc.all .ic { width: 1.1em; }
+[data-mock="shareflow"] .fc.all em { padding: 0 .45em; border-radius: 2em; background: #26342c; font-size: max(var(--fmin), .86em); font-weight: 500; }
+[data-mock="shareflow"].step-all .all { animation: shareflow-pulse .9s; }
+[data-mock="shareflow"] [data-chip="scn"] .chips { opacity: 0; }
+[data-mock="shareflow"] .legend { padding: .55em .9em .6em; border: 1px solid var(--gb); border-radius: .8em; background: var(--glass); }
+[data-mock="shareflow"] .lg { display: none; }
+[data-mock="shareflow"] :is([data-chip="vc"] .lg-vc, [data-chip="los"] .lg-los, [data-chip="aadt"] .lg-aadt, [data-chip="zone"] .lg-zone, [data-chip="scn"] .lg-scn) { display: block; }
+[data-mock="shareflow"] .lg p { display: flex; justify-content: space-between; gap: 2em; font-size: max(var(--fmin), .74em); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+[data-mock="shareflow"] .lg div { display: flex; gap: 1.05em; margin-top: .3em; }
+[data-mock="shareflow"] .lg span { display: inline-flex; align-items: center; gap: .4em; font-size: max(var(--fmin), .92em); font-weight: 500; white-space: nowrap; }
+[data-mock="shareflow"] .lg i { width: 1.4em; height: .32em; border-radius: .2em; }
+[data-mock="shareflow"] .br { position: absolute; right: 1em; bottom: 1em; display: flex; flex-direction: column; align-items: flex-end; gap: .55em; }
+[data-mock="shareflow"] .tpill { display: flex; align-items: center; gap: .5em; padding: .42em .5em .42em .85em; border: 1px solid var(--gb); border-radius: 2em; background: var(--glass); font-weight: 600; font-size: max(var(--fmin), .92em); }
+[data-mock="shareflow"] .tpill em { padding: 0 .5em; border-radius: 2em; background: #26342c; font-weight: 500; }
+[data-mock="shareflow"] .loc { width: 13em; padding: .5em .6em .6em; border: 1px solid var(--gb); border-radius: .8em; background: var(--glass); }
+[data-mock="shareflow"] .loc p { display: flex; justify-content: space-between; font-size: max(var(--fmin), .72em); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+[data-mock="shareflow"] .loc svg { display: block; width: 100%; height: auto; margin-top: .3em; }
+[data-mock="shareflow"] .loc .lr { fill: none; stroke: rgba(232, 238, 226, .4); stroke-width: .6px; vector-effect: non-scaling-stroke; }
+[data-mock="shareflow"] .vr { fill: rgba(232, 238, 226, .12); stroke: #e8eee2; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+[data-mock="shareflow"] [data-view="county"] .vr { opacity: 0; }
+
+/* "Every number, sourced" */
+[data-mock="shareflow"] .pop { position: absolute; left: 1.3em; bottom: 9.6em; width: 18em; display: flex; flex-direction: column; padding: .75em .9em; border: 1px solid #3a4a40; border-radius: .9em; background: #141e19;
+  box-shadow: 0 1em 2.5em rgba(0, 0, 0, .45); opacity: 0; translate: -1em 0; transition: opacity .3s, translate .3s var(--ease); line-height: 1.3; }
+[data-mock="shareflow"].step-pop .pop { opacity: 1; translate: 0; }
+[data-mock="shareflow"] .pop .pt { margin-bottom: .45em; }
+[data-mock="shareflow"] .pr { display: flex; flex-direction: column; }
+[data-mock="shareflow"] .pr small { color: var(--soft); font-size: max(var(--fmin), .8em); }
+[data-mock="shareflow"] .pr code { font-family: ui-monospace, Consolas, monospace; color: var(--lime); font-size: max(var(--fmin), .95em); }
+[data-mock="shareflow"] .dash { display: block; width: 0; height: 1.2em; margin: .2em 0 .2em .5em; border-left: 1.5px dashed var(--mt); transform-origin: top; scale: 1 0; transition: scale .3s var(--ease) .35s; }
+[data-mock="shareflow"] .dash:last-of-type { transition-delay: .7s; }
+[data-mock="shareflow"].step-pop .dash { scale: 1 1; }
+
+/* segments table and the printed report */
+[data-mock="shareflow"] .drawer { position: absolute; left: .9em; right: .9em; bottom: .9em; display: flex; flex-direction: column; padding: .45em .9em .5em; border: 1px solid var(--bd); border-radius: 1em;
+  background: #101915; box-shadow: 0 -1em 3em rgba(0, 0, 0, .45); translate: 0 115%; transition: translate .45s var(--ease); }
+[data-mock="shareflow"].step-drawer .drawer { translate: 0; }
+[data-mock="shareflow"] .grip { align-self: center; width: 3em; height: .3em; margin-bottom: .45em; border-radius: 1em; background: var(--input); }
+[data-mock="shareflow"] .dbar { display: flex; align-items: center; gap: .7em; }
+[data-mock="shareflow"] .dseg { display: flex; padding: .2em; border-radius: .7em; background: #16211b; font-size: max(var(--fmin), .9em); white-space: nowrap; }
+[data-mock="shareflow"] .dseg > * { padding: .28em .7em; border-radius: .5em; color: var(--soft); font-weight: 400; }
+[data-mock="shareflow"] .dseg > b { background: #26342c; color: var(--fg); font-weight: 500; }
+[data-mock="shareflow"] .dseg em { margin-left: .3em; font-weight: 600; }
+[data-mock="shareflow"] .ds { height: 2.3em; width: 11em; color: var(--fg); }
+[data-mock="shareflow"] .edited { display: inline-flex; align-items: center; gap: .45em; padding: .28em .8em; border: 1px solid var(--bd); border-radius: 2em; font-size: max(var(--fmin), .88em); white-space: nowrap; opacity: 0; transition: opacity .3s; }
+[data-mock="shareflow"] .edited i { width: .5em; height: .5em; border-radius: 50%; background: var(--lime); }
+[data-mock="shareflow"] .edited u { color: var(--soft); text-decoration: none; margin-left: .4em; }
+[data-mock="shareflow"].step-edited .edited { opacity: 1; }
+[data-mock="shareflow"] .tbl { flex: 1; min-height: 0; margin-top: .45em; overflow: hidden; }
+[data-mock="shareflow"] .tr { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 4em 6.6em 4em 4em; align-items: center; column-gap: .6em; height: 2.2em; padding: 0 .4em; border-top: 1px solid #1d2a23; transition: background-color .4s; }
+[data-mock="shareflow"] .tr.th { height: 1.9em; border-top: 0; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+[data-mock="shareflow"] .tr.th > * { font-size: max(var(--fmin), .76em); }
+[data-mock="shareflow"] .tr .n { text-align: right; }
+[data-mock="shareflow"] .tr .id { color: var(--soft); }
+[data-mock="shareflow"] .tr .rd { font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-mock="shareflow"] .tr .cap { padding: .15em .35em; margin-right: -.35em; border-radius: .3em; transition: box-shadow .2s, background-color .2s; }
+[data-mock="shareflow"].step-cell .hero .cap { box-shadow: inset 0 0 0 1.5px var(--lime); background: rgba(200, 243, 106, .08); }
+[data-mock="shareflow"].step-edited .hero { background: rgba(200, 243, 106, .05); }
+[data-mock="shareflow"].step-edited .hero .id { color: var(--lime); }
+[data-mock="shareflow"] .los { display: inline-grid; place-items: center; width: 1.75em; height: 1.75em; margin-left: .8em; border: 1px solid; border-radius: .4em; font-size: max(var(--fmin), .86em); transition: color .4s, background-color .4s; }
+[data-mock="shareflow"] .losF { color: #ed6075; background: rgba(237, 96, 117, .12); }
+[data-mock="shareflow"] .losC { color: #b8db70; background: rgba(184, 219, 112, .12); }
+[data-mock="shareflow"] .dfoot { font-size: max(var(--fmin), .82em); color: var(--soft); }
+[data-mock="shareflow"] .dfoot b { color: var(--fg); }
+[data-mock="shareflow"] .report { position: absolute; right: 5.7em; top: 5em; width: 17em; aspect-ratio: 8.5 / 11; opacity: 0; translate: 0 2.5em; transition: opacity .35s, translate .5s var(--ease); }
+[data-mock="shareflow"].step-report .report { opacity: 1; translate: 0; }
+[data-mock="shareflow"] .pg { position: absolute; inset: 0; border-radius: .3em; background: #f6f5f0; box-shadow: 0 .8em 2em rgba(0, 0, 0, .45); }
+[data-mock="shareflow"] .pg.p2 { translate: .45em -.45em; background: #e6e5df; }
+[data-mock="shareflow"] .pg.p3 { translate: .9em -.9em; background: #d4d3cc; }
+[data-mock="shareflow"] .pg.p1 { overflow: hidden; display: flex; flex-direction: column; gap: .35em; padding: 1em .9em; color: #1a231d; line-height: 1.25; }
+[data-mock="shareflow"] .p1 > b { font-size: max(var(--fmin), .95em); font-weight: 700; }
+[data-mock="shareflow"] .p1 > small { color: #5b6552; font-size: max(var(--fmin), .78em); }
+[data-mock="shareflow"] .rg { margin-top: .5em; padding: .15em .35em; background: #e6eadc; font-size: max(var(--fmin), .74em); font-weight: 700; }
+[data-mock="shareflow"] .rl { display: flex; gap: .5em; padding: .12em .35em; border-bottom: 1px solid #e2e2d8; font-size: max(var(--fmin), .72em); }
+[data-mock="shareflow"] .rl.hero { background: rgba(184, 219, 112, .4); font-weight: 600; }
+[data-mock="shareflow"] .rl i { display: block; width: 100%; height: .55em; margin: .2em 0; border-radius: .2em; background: #e4e5dc; }
+[data-mock="shareflow"] .rl:nth-child(odd) i { width: 82%; }
+
+/* cursor */
+[data-mock="shareflow"] .cur { position: absolute; left: 60%; top: 50%; z-index: 5; width: 1.7em; height: 1.7em; translate: -18% -12%; opacity: 0; pointer-events: none; transition: opacity .25s; }
+[data-mock="shareflow"] .cur svg { display: block; width: 100%; height: 100%; fill: #fff; stroke: #0d1411; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 .1em .2em rgba(0, 0, 0, .6)); }
+[data-mock="shareflow"].step-cur .cur { opacity: 1; transition: opacity .25s, left .8s var(--ease), top .8s var(--ease); }
+[data-mock="shareflow"] .cur::after { content: ""; position: absolute; left: 40%; top: 40%; width: 2.6em; height: 2.6em; border: 2px solid var(--lime); border-radius: 50%; background: rgba(200, 243, 106, .1); opacity: 0; transition: opacity .2s; }
+[data-mock="shareflow"].step-grab:not(.step-ring) .cur::after { opacity: 1; }
+[data-mock="shareflow"]:is(.step-strat:not(.step-press), .step-press:not(.step-funded), .step-cell:not(.step-edited)) .cur svg { animation: shareflow-click .3s; }
+[data-mock="shareflow"].step-results .cur { opacity: 0; }
+[data-mock="shareflow"].is-still .cur { display: none; }
+
+@keyframes shareflow-press { 50% { scale: .94; } }
+@keyframes shareflow-click { 50% { scale: .8; } }
+@keyframes shareflow-pulse { 40% { box-shadow: 0 0 0 .35em rgba(200, 243, 106, .45); background: rgba(200, 243, 106, .14); } }
+@keyframes shareflow-flash { 50% { box-shadow: 0 0 0 .3em rgba(200, 243, 106, .5); background: var(--lime); color: var(--ink); } }
+
+/* ── compact arrangement for the portrait (phone) stage: map on top, the sidebar as a sheet under it ── */
+@container (orientation: portrait) {
+  [data-mock="shareflow"] .sf { --mapw: 100cqw; --maph: 56cqh; --fmin: 10.5px; display: block; font-size: max(10.5px, 3cqw); }
+  [data-mock="shareflow"] .map { position: absolute; inset: 0; }
+  [data-mock="shareflow"] .tilt { top: 28cqh; }
+  [data-mock="shareflow"] .potc { font-size: .8em; padding: .15em .45em .2em; }  /* the four zone pots sit close on the small map */
+  [data-mock="shareflow"] .sb { position: absolute; left: 0; right: 0; bottom: 0; height: 44cqh; z-index: 2; padding: .6em .8em 0; border-right: 0; border-top: 1px solid var(--bd); }
+  [data-mock="shareflow"] :is(.brand, .sbf, .p-explore > .field, .p-explore > .lab:nth-of-type(2), .slider, .hist, .cls, .lab:has(+ .hist), .back, .tags, .ft, .t2, .corr, .perf, .eyebrow, .p-scn h3, .desc, .pre > .lab, .post > .lab, .pot > small, .zbar, .l-mi, .lc small, .lc .ic, .zc small, .t4 .tile small + b + small) { display: none; }
+  [data-mock="shareflow"] .panes { margin-top: .55em; }
+  [data-mock="shareflow"] .pane { gap: .5em; }
+  [data-mock="shareflow"] .tab { padding: .3em .2em; }
+  [data-mock="shareflow"] .lc { padding: .4em .2em; }
+  [data-mock="shareflow"] .swap { min-height: 4.4em; }
+  [data-mock="shareflow"] .pane h3 { font-size: 1.35em; }
+  [data-mock="shareflow"] .vcn b { font-size: 1.45em; }
+  [data-mock="shareflow"] .vbar { margin-top: .4em; }
+  [data-mock="shareflow"] .t4 .tile b, [data-mock="shareflow"] .res .tile b { font-size: 1.2em; }
+  [data-mock="shareflow"] .pot { padding: .45em .7em; gap: .3em; }
+  [data-mock="shareflow"] .pot .pt b { font-size: 1.3em; }
+  [data-mock="shareflow"] .zc, [data-mock="shareflow"] .tile { padding: .3em .55em .35em; }
+  [data-mock="shareflow"] .zc .zv { font-size: 1.05em; }
+  [data-mock="shareflow"] .zc4, [data-mock="shareflow"] .t4 { gap: .4em; }
+  [data-mock="shareflow"] .zc4 { grid-template-columns: repeat(4, 1fr); }
+  [data-mock="shareflow"] .pre, [data-mock="shareflow"] .post { gap: .45em; }
+  [data-mock="shareflow"] .run { padding: .4em; }
+  [data-mock="shareflow"] .seg3 span { padding: .3em 0; }
+  [data-mock="shareflow"] .cmp { gap: .3em; }
+  [data-mock="shareflow"] .ttl { left: .8em; top: .6em; }
+  [data-mock="shareflow"] .ttl > b { font-size: 1.35em; }
+  [data-mock="shareflow"] .ttl .pill, [data-mock="shareflow"] .tools, [data-mock="shareflow"] .br, [data-mock="shareflow"] .legend, [data-mock="shareflow"] .fc:nth-child(n + 4):not(.all) { display: none; }
+  [data-mock="shareflow"] .rt { top: .6em; right: .8em; }
+  [data-mock="shareflow"] .exp { height: 2.4em; padding: 0 .7em; }
+  [data-mock="shareflow"] .ai { top: 3.7em; left: .8em; width: auto; right: .8em; height: 2.6em; opacity: 0; }
+  [data-mock="shareflow"].step-typing .ai { opacity: 1; }
+  [data-mock="shareflow"].step-answer .sum { visibility: hidden; }
+  [data-mock="shareflow"] .ans { top: 6.7em; left: .8em; width: auto; right: .8em; z-index: 3; }
+  [data-mock="shareflow"] .bl { left: .8em; bottom: calc(44cqh + .6em); }
+  [data-mock="shareflow"] .pop { left: .5em; right: .5em; top: calc(56cqh + .4em); bottom: .4em; width: auto; z-index: 3; }
+  [data-mock="shareflow"].step-pop .t4 { opacity: 0; }
+  [data-mock="shareflow"] .drawer { left: .5em; right: .5em; bottom: .5em; z-index: 3; }
+  [data-mock="shareflow"] .dbar { flex-wrap: wrap; row-gap: .4em; }
+  [data-mock="shareflow"] .ds { width: 8.5em; }
+  [data-mock="shareflow"] .tr { grid-template-columns: 3.2em minmax(0, 1fr) 5.2em 3em 2.6em; column-gap: .45em; }
+  [data-mock="shareflow"] .tr.th { letter-spacing: .03em; white-space: nowrap; }
+  [data-mock="shareflow"] .tr > :nth-child(3) { display: none; }
+  [data-mock="shareflow"] .los { margin-left: 0; }
+  [data-mock="shareflow"] .report { right: .9em; top: 3.2em; width: 11em; z-index: 3; }
+  [data-mock="shareflow"] :is(.rg, .rl.hero) { display: none; }
+  [data-mock="shareflow"].step-results .pot { display: none; }
+}

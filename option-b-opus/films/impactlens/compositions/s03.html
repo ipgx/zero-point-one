@@ -1,0 +1,99 @@
+<!-- s03 Intersections: the study's Synchro results as a table (LOS, delay, v/c), then each row folds into one LOS tile,
+     the row the report shows. Illustrative values, the same as the page mimic. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s03-ui { position: absolute; inset: 0; }
+    #s03-card { left: 940px; top: 214px; width: 840px; height: 550px; }
+    #s03-card > * { position: absolute; }
+    #s03-head { left: 44px; right: 44px; top: 36px; display: flex; justify-content: space-between; align-items: baseline; }
+    #s03-hair { left: 44px; top: 96px; width: 752px; height: 2px; background: var(--edge); }
+    .s03-col { top: 116px; }
+    #s03-lab { left: 44px; top: 130px; }
+    .s03-row { left: 0; width: 840px; height: 56px; }
+    .s03-row > * { position: absolute; top: 0; font: 500 28px/56px Inter, sans-serif; white-space: nowrap; }
+    .s03-row .nm { left: 44px; color: var(--ink2); }
+    .s03-row .ch { left: 370px; top: 3px; width: 60px; height: 50px; border-radius: 10px; font: 700 28px/50px Inter, sans-serif; text-align: center; }
+    .s03-row .ch.lo { background: var(--t1); } .s03-row .ch.mid { background: var(--fill); } .s03-row .ch.hi { background: var(--acc); color: #F7F6F2; }
+    .s03-row .dl { right: 220px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .s03-row .vc { right: 44px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .s03-tl { top: 196px; width: 140px; height: 116px; font-size: 64px; }
+    .s03-tx { top: 324px; width: 140px; text-align: center; font: 500 24px/30px Inter, sans-serif; color: var(--ink2); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div class="sf" id="s03-stage">
+      <div id="s03-ui" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <h1 class="sf-hl" id="s03-hl"><span class="ln"><span id="s03-l1">Synchro results,</span></span><span class="ln"><span id="s03-l2" class="acc">LOS, delay, v/c.</span></span></h1>
+        <div class="il-card" id="s03-card">
+          <div id="s03-head"><b class="il-title">Intersections</b><span class="il-study">Sample Study A (illustrative)</span></div>
+          <i id="s03-hair"></i>
+          <p class="il-lab s03-col" id="s03-c1" style="left:44px">Intersection</p>
+          <p class="il-lab s03-col" id="s03-c2" style="left:370px; width:60px; text-align:center">LOS</p>
+          <p class="il-lab s03-col" id="s03-c3" style="right:220px">Delay</p>
+          <p class="il-lab s03-col" id="s03-c4" style="right:44px">v/c</p>
+          <p class="il-lab" id="s03-lab" data-layout-allow-overlap>Intersections · LOS</p>
+
+          <div class="s03-row" id="s03-r0" style="top:160px"><span class="nm">Int. 1</span><span class="ch lo" id="s03-h0">B</span><span class="dl">14 s</span><span class="vc">0.52</span></div>
+          <div class="s03-row" id="s03-r1" style="top:232px"><span class="nm">Int. 2</span><span class="ch lo" id="s03-h1">C</span><span class="dl">24 s</span><span class="vc">0.68</span></div>
+          <div class="s03-row" id="s03-r2" style="top:304px"><span class="nm">Int. 3</span><span class="ch lo" id="s03-h2">C</span><span class="dl">29 s</span><span class="vc">0.74</span></div>
+          <div class="s03-row" id="s03-r3" style="top:376px"><span class="nm">Int. 4</span><span class="ch mid" id="s03-h3">D</span><span class="dl">43 s</span><span class="vc">0.86</span></div>
+          <div class="s03-row" id="s03-r4" style="top:448px"><span class="nm">Int. 5</span><span class="ch hi" id="s03-h4">E</span><span class="dl">62 s</span><span class="vc">0.98</span></div>
+
+          <div class="il-tile lo s03-tl" id="s03-t0" style="left:40px" data-layout-allow-overlap>B</div>
+          <div class="il-tile lo s03-tl" id="s03-t1" style="left:195px" data-layout-allow-overlap>C</div>
+          <div class="il-tile lo s03-tl" id="s03-t2" style="left:350px" data-layout-allow-overlap>C</div>
+          <div class="il-tile mid s03-tl" id="s03-t3" style="left:505px" data-layout-allow-overlap>D</div>
+          <div class="il-tile hi s03-tl" id="s03-t4" style="left:660px" data-layout-allow-overlap>E</div>
+          <p class="s03-tx" id="s03-x0" style="left:40px">Int. 1<br>14 s · 0.52</p>
+          <p class="s03-tx" id="s03-x1" style="left:195px">Int. 2<br>24 s · 0.68</p>
+          <p class="s03-tx" id="s03-x2" style="left:350px">Int. 3<br>29 s · 0.74</p>
+          <p class="s03-tx" id="s03-x3" style="left:505px">Int. 4<br>43 s · 0.86</p>
+          <p class="s03-tx" id="s03-x4" style="left:660px">Int. 5<br>62 s · 0.98</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const FOLD = 4.0;
+
+      // headline
+      tl.fromTo("#s03-l1", { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, 0.2);
+      tl.fromTo("#s03-l2", { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, 0.2 + 4 * F);
+
+      // the results table is on screen from the cut; 0.9–2.1 five rows, 9 frames apart
+      for (let i = 0; i < 5; i++) {
+        tl.fromTo("#s03-r" + i, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 10 * F, ease: "power2.out" }, 0.9 + i * 9 * F);
+      }
+
+      // 4.0 the fold: the table text leaves, each LOS chip flies up and grows into its tile (chip 60x50 = tile 140x116 at 0.43)
+      gsap.set(["#s03-lab", ".s03-tl", ".s03-tx"], { opacity: 0 });   // now, not tl.set(…, 0): a fresh timeline sought to 0 skips its sets at 0
+      tl.fromTo(["#s03-c1", "#s03-c2", "#s03-c3", "#s03-c4", "#s03-r0 .nm", "#s03-r1 .nm", "#s03-r2 .nm", "#s03-r3 .nm", "#s03-r4 .nm",
+        "#s03-r0 .dl", "#s03-r1 .dl", "#s03-r2 .dl", "#s03-r3 .dl", "#s03-r4 .dl", "#s03-r0 .vc", "#s03-r1 .vc", "#s03-r2 .vc", "#s03-r3 .vc", "#s03-r4 .vc"],
+        { opacity: 1 }, { opacity: 0, duration: 6 * F, ease: "power2.in", immediateRender: false }, FOLD);
+      for (let i = 0; i < 5; i++) {
+        const at = FOLD + i * 3 * F;
+        const dx = 400 - (110 + 155 * i), dy = (188 + 72 * i) - 254;   // chip centre minus tile centre, card pixels
+        tl.set("#s03-h" + i, { opacity: 0 }, at);
+        tl.set("#s03-t" + i, { opacity: 1 }, at);
+        tl.fromTo("#s03-t" + i, { x: dx, y: dy, scale: 0.43 }, { x: 0, y: 0, scale: 1, duration: 0.7, ease: "power3.inOut", immediateRender: false }, at);
+        tl.fromTo("#s03-x" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 8 * F, ease: "power2.out", immediateRender: false }, at + 0.6);
+      }
+      tl.fromTo("#s03-lab", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 8 * F, ease: "power2.out", immediateRender: false }, FOLD + 0.3);
+
+      // 5.8 the one E tile pulses once
+      tl.fromTo("#s03-t4", { scale: 1 }, { scale: 1.08, duration: 6 * F, ease: "power2.out", immediateRender: false }, 5.8);
+      tl.fromTo("#s03-t4", { scale: 1.08 }, { scale: 1, duration: 10 * F, ease: "power2.inOut", immediateRender: false }, 5.8 + 6 * F);
+
+      // exit 7.67–7.93: the headline leaves; the card hard-cuts on the bar line
+      tl.to("#s03-hl", { opacity: 0, y: -20, duration: 8 * F, ease: "power2.in" }, 7.67);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

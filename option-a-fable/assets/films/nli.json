@@ -1,0 +1,10 @@
+{
+ "file": "nli.mp4",
+ "poster": "nli.jpg",
+ "seconds": 68,
+ "w": 1280,
+ "h": 720,
+ "sound": true,
+ "title": "Natural language interface for Visum, the film",
+ "caption": "A 68-second look at the natural language interface for Visum: plain-English requests zoom the map, style and filter links, check the model against counts, preview and undo an edit, and wait for a yes before a model run; the results shown are example values."
+}

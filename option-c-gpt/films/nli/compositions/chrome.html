@@ -1,0 +1,61 @@
+<!-- Persistent chrome over the scenes: the context pill (top-left) and the chapter bar (bottom-left). From the ShareFlow AI film's chrome. -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #chrome-ctx { position: absolute; left: 96px; top: 62px; }
+    #chrome-ctx .sf-chip { height: 54px; font-size: 24px; border-color: var(--ink); padding: 0 22px 0 18px; }
+    #chrome-ctx .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); flex: none; }
+    #chrome-bar { position: absolute; left: 96px; top: 958px; display: flex; align-items: center; gap: 2px; height: 60px; padding: 0 6px;
+      border-radius: 999px; background: #fff; border: 2px solid var(--ink); box-shadow: 0 10px 26px rgba(11, 31, 23, .10); }
+    #chrome-bar .ch { position: relative; height: 46px; padding: 0 17px; display: flex; align-items: center; font: 700 24px/1 Inter, sans-serif;
+      color: var(--ink2); white-space: nowrap; letter-spacing: -.01em; }
+    #chrome-bar .ch .fill { position: absolute; inset: 0; border-radius: 999px; background: var(--lime); border: 2px solid var(--ink); }
+    #chrome-bar .ch span { position: relative; }
+  </style>
+  <div id="root" data-composition-id="chrome" data-width="1920" data-height="1080">
+   <div class="sf sf-clear" id="chrome-stage">
+    <div id="chrome-ctx" class="clip" data-layout-allow-occlusion data-start="3.4" data-duration="56.6" data-track-index="0">
+      <div class="sf-chip" id="chrome-ctx-in"><i class="dot"></i>PTV Visum 2025 · TBRPM v10.1.1</div>
+    </div>
+    <div id="chrome-barwrap" class="clip" data-layout-allow-occlusion data-start="3.4" data-duration="56.6" data-track-index="1">
+      <div id="chrome-bar">
+        <div class="ch" id="ch0"><i class="fill"></i><span>Ask</span></div>
+        <div class="ch" id="ch1"><i class="fill"></i><span>Style</span></div>
+        <div class="ch" id="ch2"><i class="fill"></i><span>Filter</span></div>
+        <div class="ch" id="ch3"><i class="fill"></i><span>Validate</span></div>
+        <div class="ch" id="ch4"><i class="fill"></i><span>Edit</span></div>
+        <div class="ch" id="ch5"><i class="fill"></i><span>Confirm</span></div>
+      </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const IN = 3.4;                                   // the opening window has opened: the chrome arrives
+      const starts = [IN, 12, 20, 28, 36, 48];          // when each chapter becomes active (seconds), the scene starts in index.html
+      const N = starts.length, OUT = 59.4;              // leaves with the last screen scene, before the end card
+      tl.fromTo("#chrome-ctx-in", { scale: 0.86, y: -24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.6)" }, IN);
+      tl.fromTo("#chrome-bar", { scale: 0.9, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.4)" }, IN + 3 * F);
+      for (let i = 0; i < N; i++) {
+        const fill = `#ch${i} .fill`, label = `#ch${i} span`;
+        tl.set(fill, { opacity: 0, scale: 0.6 }, 0);
+        tl.fromTo(fill, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 10 * F, ease: "back.out(1.8)" }, starts[i] + (i ? 0 : 6 * F));
+        tl.fromTo(label, { color: "#3C5248" }, { color: "#0B1F17", duration: 6 * F, ease: "power2.out" }, starts[i] + (i ? 0 : 6 * F));
+        if (i < N - 1) {
+          tl.to(fill, { opacity: 0, scale: 0.8, duration: 6 * F, ease: "power2.in" }, starts[i + 1] - 2 * F);
+          tl.to(label, { color: "#3C5248", duration: 6 * F, ease: "power2.in" }, starts[i + 1] - 2 * F);
+        }
+      }
+      tl.to("#chrome-ctx-in", { opacity: 0, y: -20, duration: 8 * F, ease: "power2.in" }, OUT);
+      tl.to("#chrome-bar", { opacity: 0, y: 20, duration: 8 * F, ease: "power2.in" }, OUT);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["chrome"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

@@ -1,0 +1,93 @@
+<!-- s05 End card: the cursor clicks the brand badge, purple floods the frame, the ImpactLens name lands and holds.
+     Built like the ShareFlow AI film's s10 (film-reference.md "End card"); the owner's name only here (spec POLICY). -->
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s05-ui { position: absolute; inset: 0; }
+    #s05-flood { position: absolute; inset: 0; background: var(--acc); }
+    #s05-lock { position: absolute; inset: 0; transform-origin: 960px 560px; }
+    #s05-badge { position: absolute; left: 894px; top: 474px; width: 132px; height: 132px; }
+    #s05-badge-pop, #s05-badge-hit { position: absolute; inset: 0; }
+    #s05-badge .face { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; }
+    #s05-badge .face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #s05-badge-a { background: var(--acc); box-shadow: 0 0 0 2px rgba(24, 32, 43, .14); }
+    #s05-badge-b { background: #F7F6F2; opacity: 0; }
+    #s05-word { position: absolute; left: 0; width: 1920px; top: 450px; height: 170px; text-align: center; white-space: nowrap;
+      font: 700 168px/170px Inter, sans-serif; letter-spacing: -.04em; color: #F7F6F2; }
+    #s05-word span { display: inline-block; }
+    #s05-tagm { position: absolute; left: 0; width: 1920px; top: 668px; height: 60px; overflow: hidden; text-align: center; }
+    #s05-tag { display: inline-block; font: 500 40px/56px Inter, sans-serif; letter-spacing: -.015em; color: #E2D8F0; white-space: nowrap; }
+    #s05-chips { position: absolute; left: 0; width: 1920px; top: 768px; display: flex; justify-content: center; gap: 18px; }
+    #s05-chips .sf-chip { height: 58px; padding: 0 26px; font-size: 28px; background: transparent; border-color: #F7F6F2; color: #F7F6F2; }
+    #s05-own { position: absolute; left: 0; width: 1920px; top: 862px; text-align: center; font: 500 28px/36px Inter, sans-serif; color: #E2D8F0; white-space: nowrap; }
+    #s05-cursor { left: 978px; top: 556px; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div class="sf" id="s05-stage">
+      <div id="s05-ui" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <div id="s05-flood"></div>
+        <div id="s05-lock">
+          <div id="s05-badge">
+            <div id="s05-badge-pop">
+              <div id="s05-badge-hit">
+                <div class="face" id="s05-badge-a">
+                  <svg viewBox="0 0 32 32"><g transform="translate(3 3) scale(.8125)" fill="none" stroke="#F7F6F2" stroke-linecap="round"><circle cx="13.5" cy="13.5" r="9" stroke-width="2.6"/><path d="M20.2 20.2L27 27" stroke-width="3.2"/></g><g transform="translate(3 3) scale(.8125)" fill="#F7F6F2"><rect x="8.6" y="9.4" width="9.8" height="2.2" rx="1.1"/><rect x="8.6" y="12.4" width="7.4" height="2.2" rx="1.1"/><rect x="8.6" y="15.4" width="4.8" height="2.2" rx="1.1"/></g></svg>
+                </div>
+                <div class="face" id="s05-badge-b">
+                  <svg viewBox="0 0 32 32"><g transform="translate(3 3) scale(.8125)" fill="none" stroke="#6B4A9E" stroke-linecap="round"><circle cx="13.5" cy="13.5" r="9" stroke-width="2.6"/><path d="M20.2 20.2L27 27" stroke-width="3.2"/></g><g transform="translate(3 3) scale(.8125)" fill="#6B4A9E"><rect x="8.6" y="9.4" width="9.8" height="2.2" rx="1.1"/><rect x="8.6" y="12.4" width="7.4" height="2.2" rx="1.1"/><rect x="8.6" y="15.4" width="4.8" height="2.2" rx="1.1"/></g></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="s05-word"><span id="s05-c0">I</span><span id="s05-c1">m</span><span id="s05-c2">p</span><span id="s05-c3">a</span><span id="s05-c4">c</span><span id="s05-c5">t</span><span id="s05-c6">L</span><span id="s05-c7">e</span><span id="s05-c8">n</span><span id="s05-c9">s</span></div>
+          <div id="s05-tagm"><span id="s05-tag">A study's impact at a glance</span></div>
+          <div id="s05-chips">
+            <div class="sf-chip" id="s05-k0">Concept</div>
+            <div class="sf-chip" id="s05-k1">Illustrative data</div>
+          </div>
+          <p id="s05-own">Parag Gupta, PTP, RSP1</p>
+        </div>
+        <div class="sf-cursor" id="s05-cursor"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const CLICK = 0.9;
+      // the badge is at the centre from the cut (so the frame on the bar line is not bare ground)
+      // cursor glides in from bottom-right, clicks, then drifts away
+      tl.fromTo("#s05-cursor", { x: 520, y: 360, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 16 * F, ease: "power2.inOut" }, 0.3);
+      tl.fromTo("#s05-cursor", { scale: 1 }, { scale: 0.9, duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK);
+      tl.fromTo("#s05-cursor", { scale: 0.9 }, { scale: 1, duration: 3 * F, ease: "power2.out", immediateRender: false }, CLICK + 3 * F);
+      tl.fromTo("#s05-cursor", { x: 0, y: 0, opacity: 1 }, { x: 260, y: 220, opacity: 0, duration: 12 * F, ease: "power2.in", immediateRender: false }, 1.2);
+      // the badge reacts on the click frame
+      tl.fromTo("#s05-badge-hit", { scale: 1 }, { scale: 0.9, duration: 3 * F, ease: "power2.out" }, CLICK);
+      tl.fromTo("#s05-badge-hit", { scale: 0.9 }, { scale: 1, duration: 10 * F, ease: "back.out(2.4)", immediateRender: false }, CLICK + 3 * F);
+      // purple floods the frame from the badge
+      tl.fromTo("#s05-flood", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1120px at 960px 540px)", duration: 0.8, ease: "power3.inOut" }, CLICK);
+      // the badge turns light with a purple lens and settles above the name
+      tl.fromTo("#s05-badge-b", { opacity: 0 }, { opacity: 1, duration: 3 * F, ease: "power2.out" }, CLICK + 2 * F);
+      tl.fromTo("#s05-badge-a", { opacity: 1 }, { opacity: 0, duration: 4 * F, ease: "none" }, CLICK + 8 * F); // drop the purple face and its hairline once the light face covers it
+      tl.fromTo("#s05-badge", { y: 0 }, { y: -200, duration: 0.7, ease: "power3.inOut" }, 1.0);
+      // the name bounces in letter by letter
+      for (let i = 0; i < 10; i++) {
+        tl.fromTo(`#s05-c${i}`, { yPercent: 70, scale: 0.5, opacity: 0 }, { yPercent: 0, scale: 1, opacity: 1, duration: 10 * F, ease: "back.out(2)" }, 1.5 + i * 2 * F);
+      }
+      // tagline rises through its mask
+      tl.fromTo("#s05-tag", { yPercent: 110 }, { yPercent: 0, duration: 16 * F, ease: "power4.out" }, 2.8);
+      // two chips pop, then the owner's name
+      ["#s05-k0", "#s05-k1"].forEach((id, i) => {
+        tl.fromTo(id, { scale: 0.86, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 14 * F, ease: "back.out(1.6)" }, 3.4 + i * 9 * F);
+      });
+      tl.fromTo("#s05-own", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 12 * F, ease: "power2.out" }, 4.0);
+      // barely visible push keeps the hold alive; no exit, the film ends here
+      tl.fromTo("#s05-lock", { scale: 1 }, { scale: 1.02, duration: 3.6, ease: "none" }, 4.4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav>

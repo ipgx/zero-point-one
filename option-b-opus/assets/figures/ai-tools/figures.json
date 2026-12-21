@@ -1,0 +1,5 @@
+[
+  {"file": "01-tool-calls-log", "w": 1920, "h": 1080, "title": "1,025 tool calls in the server log", "kind": "chart", "attribution": "", "shows": "Planner requests beside the Visum tool calls they triggered from the server log, with 1,025 calls and 116 of 142 tools used."},
+  {"file": "02-webmap-downtown-tampa", "w": 1014, "h": 768, "title": "TBRPM 2028 network web map, downtown Tampa", "kind": "app capture", "attribution": "© OpenStreetMap contributors", "shows": "Web map of downtown Tampa with model links colored by two-way volume, nodes, dashed zone connectors and TAZ shading on a dark basemap."},
+  {"file": "03-visum-chat-links", "w": 1920, "h": 1080, "title": "PTV Visum network editor with the assistant panel, on TBRPM v9.3 (2020 base, 2,905 zones)", "kind": "app capture", "attribution": "", "shows": "PTV Visum network with links colored and labeled by daily volume beside a chat assistant panel listing the tool calls it ran."}
+]

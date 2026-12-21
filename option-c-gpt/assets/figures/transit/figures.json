@@ -1,0 +1,29 @@
+[
+  {
+    "file": "01-votran-area-network",
+    "w": 1505,
+    "h": 1918,
+    "title": "Votran Bus Routes – Area Transit Network",
+    "kind": "map sheet",
+    "attribution": "Votran GTFS feed; Base map: © OpenStreetMap contributors",
+    "shows": "Map sheet of Votran routes 30, 31, 60 and 61X around DeLand with 1/4- and 1-mile rings around the Spring Garden site."
+  },
+  {
+    "file": "02-votran-site-vicinity",
+    "w": 1505,
+    "h": 1918,
+    "title": "Votran Bus Routes – Site Vicinity",
+    "kind": "map sheet",
+    "attribution": "Votran GTFS feed; Base map: © OpenStreetMap contributors",
+    "shows": "Close-up map showing no Votran stop within one mile of the site; nearest stop is 1.81 miles away on Route 30."
+  },
+  {
+    "file": "03-lynx-ucf-stops",
+    "w": 2000,
+    "h": 1200,
+    "title": "LYNX bus stops near UCF",
+    "kind": "map sheet",
+    "attribution": "Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, and the GIS User Community",
+    "shows": "Labeled LYNX bus stops along University Blvd and SR 434 near the UCF Superstop, drawn on a gray basemap."
+  }
+]

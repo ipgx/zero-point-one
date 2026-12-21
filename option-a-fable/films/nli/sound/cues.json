@@ -1,0 +1,499 @@
+{
+ "fps": 30,
+ "nudgeFrames": 1,
+ "lane": 3,
+ "filmEnd": 68,
+ "scenes": {
+  "s01": 0,
+  "s02": 12,
+  "s03": 20,
+  "s04": 28,
+  "s05": 36,
+  "s06": 48,
+  "s07": 60
+ },
+ "files": {
+  "_note": "peak = seconds from file start to its loudest point, end = where the sound has died (start of trailing silence), mediaStart = leading part skipped. Measured with `plugin-cli.mjs audio <file> --json` (moments.peak, silence) and ffmpeg silencedetect. click/click-soft and whoosh/whoosh-short are byte-identical files. Copied from the ShareFlow AI film (sound/cues.json) with the same sfx files.",
+  "pop": {
+   "src": "assets/sfx/pop.mp3",
+   "peak": 0.12,
+   "end": 0.27,
+   "truePeakDb": -3.2
+  },
+  "click": {
+   "src": "assets/sfx/click.mp3",
+   "peak": 0.073,
+   "end": 0.2,
+   "truePeakDb": -4.7
+  },
+  "click-soft": {
+   "src": "assets/sfx/click-soft.mp3",
+   "peak": 0.073,
+   "end": 0.2,
+   "truePeakDb": -4.7
+  },
+  "key-press": {
+   "src": "assets/sfx/key-press.mp3",
+   "peak": 0.076,
+   "end": 0.15,
+   "truePeakDb": -5.6
+  },
+  "typing": {
+   "src": "assets/sfx/typing.mp3",
+   "peak": 0.457,
+   "end": 1.495,
+   "mediaStart": 0.43,
+   "truePeakDb": -9,
+   "_why": "first key at 0.454 after 0.436 s of silence; aligned on that first key"
+  },
+  "whoosh": {
+   "src": "assets/sfx/whoosh.mp3",
+   "peak": 0.162,
+   "end": 0.376,
+   "truePeakDb": -2
+  },
+  "whoosh-short": {
+   "src": "assets/sfx/whoosh-short.mp3",
+   "peak": 0.162,
+   "end": 0.376,
+   "truePeakDb": -2
+  },
+  "whoosh-cinematic": {
+   "src": "assets/sfx/whoosh-cinematic.mp3",
+   "peak": 2.503,
+   "end": 3.3,
+   "mediaStart": 2,
+   "fadeOut": 0.5,
+   "truePeakDb": 0.2
+  },
+  "riser": {
+   "src": "assets/sfx/riser.mp3",
+   "peak": 3.472,
+   "end": 4.25,
+   "fadeIn": 0.2,
+   "fadeOut": 0.05,
+   "truePeakDb": 0.8,
+   "_why": "not peak-at-end as the manifest says: builds 1.36-2.6 s, plateau -3 dB to 4.15 s, then silence; loudest point 3.472"
+  },
+  "impact-bass-1": {
+   "src": "assets/sfx/impact-bass-1.mp3",
+   "peak": 0.073,
+   "end": 2.07,
+   "truePeakDb": -0.4
+  },
+  "impact-bass-2": {
+   "src": "assets/sfx/impact-bass-2.mp3",
+   "peak": 1.986,
+   "end": 2.584,
+   "truePeakDb": 0,
+   "_why": "unused: loud (-2 dB) for 2 s before its hit, would sound with no cause on screen"
+  }
+ },
+ "types": {
+  "_note": "takes rotate by the cue's count within its type; gain is multiplied by vary[count % 3] so repeats are not identical",
+  "vary": [
+   1,
+   0.92,
+   0.96
+  ],
+  "pop": {
+   "takes": [
+    "pop"
+   ],
+   "gain": 0.4
+  },
+  "pop-soft": {
+   "takes": [
+    "pop"
+   ],
+   "gain": 0.25
+  },
+  "click": {
+   "takes": [
+    "click",
+    "click-soft"
+   ],
+   "gain": 0.45
+  },
+  "key": {
+   "takes": [
+    "key-press"
+   ],
+   "gain": 0.22
+  },
+  "typing": {
+   "takes": [
+    "typing"
+   ],
+   "gain": 0.2,
+   "fadeOut": 0.12
+  },
+  "whoosh": {
+   "takes": [
+    "whoosh",
+    "whoosh-cinematic"
+   ],
+   "gain": 0.5
+  },
+  "whoosh-short": {
+   "takes": [
+    "whoosh-short"
+   ],
+   "gain": 0.4
+  },
+  "riser": {
+   "takes": [
+    "riser"
+   ],
+   "gain": 0.45
+  },
+  "impact": {
+   "takes": [
+    "impact-bass-1"
+   ],
+   "gain": 0.7
+  }
+ },
+ "cues": [
+  {
+   "scene": "s01",
+   "t": 0.9,
+   "sfx": "pop-soft",
+   "why": "badge lands"
+  },
+  {
+   "scene": "s01",
+   "t": 2,
+   "sfx": "whoosh",
+   "why": "the pill opens as a window onto Visum"
+  },
+  {
+   "scene": "s01",
+   "t": 4.2,
+   "sfx": "pop",
+   "why": "chip 142 tools"
+  },
+  {
+   "scene": "s01",
+   "t": 4.5,
+   "sfx": "pop",
+   "why": "chip 15 modules"
+  },
+  {
+   "scene": "s01",
+   "t": 5.6,
+   "sfx": "click",
+   "why": "chip \"Zoom to Tampa International Airport\""
+  },
+  {
+   "scene": "s01",
+   "t": 6.75,
+   "sfx": "pop-soft",
+   "why": "find_zones done"
+  },
+  {
+   "scene": "s01",
+   "t": 8.47,
+   "sfx": "pop-soft",
+   "why": "zoom_to_zone done"
+  },
+  {
+   "scene": "s01",
+   "t": 8.67,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s01",
+   "t": 8.82,
+   "sfx": "pop",
+   "why": "TAZ 509 tag"
+  },
+  {
+   "scene": "s02",
+   "t": 1,
+   "until": 1.864,
+   "sfx": "typing",
+   "why": "typed: Color links by volume and label them"
+  },
+  {
+   "scene": "s02",
+   "t": 2.004,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s02",
+   "t": 3.204,
+   "sfx": "whoosh-short",
+   "why": "links restyle by volume"
+  },
+  {
+   "scene": "s02",
+   "t": 3.824,
+   "sfx": "pop-soft",
+   "why": "set_labels done"
+  },
+  {
+   "scene": "s02",
+   "t": 4.394,
+   "sfx": "pop-soft",
+   "why": "set_legend done"
+  },
+  {
+   "scene": "s02",
+   "t": 4.594,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s03",
+   "t": 1,
+   "until": 1.936,
+   "sfx": "typing",
+   "why": "typed: List links over capacity in the PM peak"
+  },
+  {
+   "scene": "s03",
+   "t": 2.076,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s03",
+   "t": 3.276,
+   "sfx": "pop-soft",
+   "why": "set_filter done"
+  },
+  {
+   "scene": "s03",
+   "t": 3.946,
+   "sfx": "whoosh-short",
+   "why": "list window opens"
+  },
+  {
+   "scene": "s03",
+   "t": 4.146,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s03",
+   "t": 5.6,
+   "sfx": "click",
+   "why": "list row 1"
+  },
+  {
+   "scene": "s04",
+   "t": 1,
+   "until": 1.888,
+   "sfx": "typing",
+   "why": "typed: How close is the model to the counts?"
+  },
+  {
+   "scene": "s04",
+   "t": 2.028,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s04",
+   "t": 3.228,
+   "sfx": "pop-soft",
+   "why": "count_validation_summary done"
+  },
+  {
+   "scene": "s04",
+   "t": 3.898,
+   "sfx": "whoosh-short",
+   "why": "scatter page opens"
+  },
+  {
+   "scene": "s04",
+   "t": 4.098,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s04",
+   "t": 4.398,
+   "sfx": "pop",
+   "why": "R2 lands"
+  },
+  {
+   "scene": "s04",
+   "t": 4.548,
+   "sfx": "pop",
+   "why": "%RMSE lands"
+  },
+  {
+   "scene": "s05",
+   "t": 0.6,
+   "until": 1.56,
+   "sfx": "typing",
+   "why": "typed: Set link 12941 to 3 lanes, preview first"
+  },
+  {
+   "scene": "s05",
+   "t": 1.7,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s05",
+   "t": 2.84,
+   "sfx": "pop",
+   "why": "preview tag"
+  },
+  {
+   "scene": "s05",
+   "t": 3,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s05",
+   "t": 4.1,
+   "until": 4.46,
+   "sfx": "typing",
+   "why": "typed: Apply it."
+  },
+  {
+   "scene": "s05",
+   "t": 4.6,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s05",
+   "t": 5.74,
+   "sfx": "pop",
+   "why": "link gets 3 lanes"
+  },
+  {
+   "scene": "s05",
+   "t": 5.9,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s05",
+   "t": 6.9,
+   "until": 7.26,
+   "sfx": "typing",
+   "why": "typed: Undo that."
+  },
+  {
+   "scene": "s05",
+   "t": 7.4,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s05",
+   "t": 8.49,
+   "sfx": "pop",
+   "why": "link back to 2 lanes"
+  },
+  {
+   "scene": "s05",
+   "t": 8.65,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s06",
+   "t": 0.6,
+   "until": 1.272,
+   "sfx": "typing",
+   "why": "typed: Rerun the highway assignment"
+  },
+  {
+   "scene": "s06",
+   "t": 1.412,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s06",
+   "t": 2.512,
+   "sfx": "pop-soft",
+   "why": "run_model_stage done"
+  },
+  {
+   "scene": "s06",
+   "t": 2.712,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s06",
+   "t": 4,
+   "until": 4.36,
+   "sfx": "typing",
+   "why": "typed: Yes, run it."
+  },
+  {
+   "scene": "s06",
+   "t": 4.5,
+   "sfx": "click",
+   "why": "send"
+  },
+  {
+   "scene": "s06",
+   "t": 5.5,
+   "sfx": "pop-soft",
+   "why": "run_model_stage done"
+  },
+  {
+   "scene": "s06",
+   "t": 8.02,
+   "sfx": "pop-soft",
+   "why": "job_status done"
+  },
+  {
+   "scene": "s06",
+   "t": 8.54,
+   "from": 6.94,
+   "sfx": "riser",
+   "why": "the run builds to the congestion map"
+  },
+  {
+   "scene": "s06",
+   "t": 8.54,
+   "sfx": "impact",
+   "why": "THE payoff: the PM congestion map (only big impact)"
+  },
+  {
+   "scene": "s06",
+   "t": 8.74,
+   "sfx": "pop-soft",
+   "why": "answer lands"
+  },
+  {
+   "scene": "s07",
+   "t": 0.9,
+   "sfx": "click",
+   "why": "cursor clicks the badge"
+  },
+  {
+   "scene": "s07",
+   "t": 0.95,
+   "sfx": "impact",
+   "gain": 0.35,
+   "why": "soft end impact (same take, half gain)"
+  },
+  {
+   "scene": "s07",
+   "t": 1.5,
+   "sfx": "pop",
+   "why": "wordmark lands"
+  },
+  {
+   "scene": "s07",
+   "t": 3.4,
+   "sfx": "pop-soft",
+   "why": "chips"
+  }
+ ]
+}

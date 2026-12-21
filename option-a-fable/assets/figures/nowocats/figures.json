@@ -1,0 +1,6 @@
+[
+  {"file": "01-lane-discrepancies-overview", "w": 1998, "h": 1489, "title": "Cube network lane discrepancies, study area overview", "kind": "model plot", "attribution": "", "shows": "Cube highway network over a reference road layer, with lane counts posted and red arrows marking links whose lanes differ."},
+  {"file": "02-centroid-connector-changes", "w": 1998, "h": 1489, "title": "Cube centroid connector changes, north area", "kind": "model plot", "attribution": "", "shows": "Cube network with numbered zone centroids and connectors; red lines mark connectors proposed for addition and a purple line one proposed for removal in the north Apopka area."},
+  {"file": "03-speed-limit-discrepancies", "w": 1998, "h": 1489, "title": "Cube speed limit discrepancies, north area", "kind": "model plot", "attribution": "", "shows": "Cube network with paired posted speed values on each road; red links highlight where model speeds differ from observed speed limits."},
+  {"file": "04-apopka-planned-developments", "w": 1537, "h": 1191, "title": "City of Apopka - Planned Developments", "kind": "map sheet", "attribution": "Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, and the GIS User Community", "shows": "Map of subarea TAZ boundaries around Apopka with planned residential projects in yellow and non-residential projects in dark red."}
+]

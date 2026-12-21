@@ -1,0 +1,38 @@
+[
+  {
+    "file": "01-taz-qaqc-flag-map",
+    "w": 1434,
+    "h": 1351,
+    "title": "QA/QC flags per TAZ - Apopka / NOWOCATS study area",
+    "kind": "model plot",
+    "attribution": "",
+    "shows": "Choropleth of QA/QC flag counts per TAZ, with the City of Apopka boundary in blue and two TAZ coverage gaps starred."
+  },
+  {
+    "file": "02-du-vs-census-scatter",
+    "w": 1593,
+    "h": 1200,
+    "title": "2025 draft DU vs Census 2020 housing units by TAZ",
+    "kind": "chart",
+    "attribution": "",
+    "shows": "Scatter of 2025 draft dwelling units against Census 2020 housing units per TAZ, red points falling below 90% of 2020."
+  },
+  {
+    "file": "03-employment-vs-lodes-scatter",
+    "w": 1592,
+    "h": 1200,
+    "title": "Draft 2025 employment vs LODES 2023 by TAZ",
+    "kind": "chart",
+    "attribution": "",
+    "shows": "Log-log scatter of draft 2025 TAZ employment against LEHD LODES 2023 jobs, outliers in red and several TAZ numbers labeled."
+  },
+  {
+    "file": "04-stakeholder-comment-themes",
+    "w": 1600,
+    "h": 1000,
+    "title": "Stakeholder comment themes - CFRPM 2025 SE data review map",
+    "kind": "chart",
+    "attribution": "",
+    "shows": "Bar chart of 191 stakeholder comments by theme, led by employment level (72) and persons-per-household (39)."
+  }
+]

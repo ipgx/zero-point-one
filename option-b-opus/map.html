@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-mode="ground">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studies map: Parag Gupta, travel demand modeler and transportation planner</title>
+<meta name="description" content="The traffic studies of 2026 on one map of Florida, from Sumter County to Port St. Lucie: impact, operations and facilities analyses, concurrency studies and memos, drawn over streets and Orange County's road segments.">
+<meta property="og:title" content="Studies map: Parag Gupta, travel demand modeler and transportation planner">
+<meta property="og:description" content="The traffic studies of 2026 on one map of Florida, from Sumter County to Port St. Lucie: impact, operations and facilities analyses, concurrency studies and memos, drawn over streets and Orange County's road segments.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14110e">
+<link rel="icon" href="assets/favicon-monument.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lexend+Zetta:wght@200..400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/map.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="map-page">
+<a class="skip" href="#timeline">Skip to the studies, in date order</a>
+<header class="bar">
+  <a class="bar-name" href="index.html"><svg class="euler" viewBox="0 0 30 22" aria-hidden="true"><path d="M10 11Q9.1 5.9 13 2.5M10 11Q13.9 7.6 13 2.5M10 11Q13.9 14.4 13 19.5M10 11Q9.1 16.1 13 19.5M10 11H27M13 2.5Q22 3.5 27 11M13 19.5Q22 18.5 27 11"/><circle cx="10" cy="11" r="1.7"/><circle cx="13" cy="2.5" r="1.7"/><circle cx="13" cy="19.5" r="1.7"/><circle cx="27" cy="11" r="1.7"/></svg>Parag Gupta<span>PTP, RSP1</span></a>
+  <nav class="bar-nav" aria-label="Portfolio"><a href="index.html#work">Work</a><a href="index.html#studies">Studies</a><a href="index.html#tools">Tools</a><a href="index.html#about">About</a><a href="map.html" aria-current="page">Map</a></nav>
+  <div class="bar-side">
+    <p class="micro" id="showing"></p>
+    <a class="btn btn--small" href="index.html#studies">View as table</a>
+  </div>
+</header>
+
+<main>
+  <div id="map"></div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <section class="panel" aria-labelledby="map-title">
+    <p class="micro panel-over">(Studies map) <b>Florida, 2026</b></p>
+    <h1 id="map-title">Studies map</h1>
+    <p class="panel-lede">Streets and Orange County's road segments are the ground. Each red mark is a traffic study: pick one, or step through the year with the arrow keys.</p>
+    <p class="note micro" id="note" role="status" hidden></p>
+
+    <p class="micro legend-head" id="types-label">Study type</p>
+    <div class="layers" id="types" role="group" aria-labelledby="types-label"></div>
+
+    <p class="micro legend-head" id="ground-label">Ground</p>
+    <div class="layers" role="group" aria-labelledby="ground-label">
+      <button class="layer" type="button" data-layer="streets" aria-pressed="true"><i class="key key--street"></i><span>Streets</span><b>OSM</b></button>
+      <button class="layer" type="button" data-layer="segments" aria-pressed="true"><i class="key key--segment"></i><span><span class="long">Road segments</span><span class="short">Segments</span></span><b id="segment-count"></b></button>
+    </div>
+
+    <p class="micro legend-head" id="view-label">View</p>
+    <div class="views" role="group" aria-labelledby="view-label">
+      <button class="chip" type="button" data-view="home">Orange County</button>
+      <button class="chip" type="button" data-view="all">All studies <b id="outside"></b></button>
+    </div>
+
+    <div class="panel-foot">
+      <p class="micro"><b id="year"></b> Each mark sits in the month of its latest report.</p>
+      <p class="micro credit">Streets: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openmaptiles.org/" rel="noopener">&copy; OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Segments: Orange County concurrency management system. Buildings in the study discs: Overture Maps Foundation, OpenStreetMap contributors.</p>
+    </div>
+  </section>
+
+  <div class="hud">
+    <p class="micro" id="coords" aria-hidden="true"></p>
+    <p class="micro hud-scale" aria-hidden="true"><span class="scalebar" id="scale"></span><span id="scale-label"></span></p>
+    <p class="north" aria-hidden="true">N</p>
+    <div class="zoom"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button></div>
+  </div>
+  <p class="tip micro" id="tip" aria-hidden="true" hidden></p>
+  <div class="empty" id="empty" hidden><p>No study type is switched on.</p><button class="btn btn--small" type="button" id="reset">Show every type</button></div>
+
+  <section class="timeline" id="timeline" aria-label="Studies by month" tabindex="-1">
+    <ol class="months" id="months"></ol>
+  </section>
+
+  <aside class="sheet" id="sheet" aria-label="Study details" inert>
+    <header class="sheet-head"><p class="micro" id="sheet-no"></p><button class="lightbox-close" type="button" id="sheet-close">Close</button></header>
+    <div id="sheet-body"></div>
+    <footer class="sheet-foot"><button class="btn btn--small btn--ghost" type="button" data-step="-1">Earlier</button><button class="btn btn--small btn--ghost" type="button" data-step="1">Later</button><a class="micro" href="index.html#studies">All as a table</a></footer>
+  </aside>
+</main>
+<noscript><p class="noscript">The map needs JavaScript. The same studies are listed as a table on <a href="index.html#studies">the portfolio page</a>.</p></noscript>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="data/counties.js"></script>
+<script src="data/segments.js"></script>
+<script src="data/studies.js"></script>
+<script src="data/study-plates.js"></script>
+<script src="js/plate.js"></script>
+<script src="js/map.js"></script>
+<nav aria-label="The three sites" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:2px;font:12px/1 system-ui,sans-serif;background:rgba(10,12,16,.8);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 6px"><a href="https://ipgx.github.io/zero/" title="the reference board: every website gathered" style="color:#fff;text-decoration:none;padding:3px 7px">ZERO</a><a href="https://ipgx.github.io/zero-point-one/" title="round 1: the three first websites" style="color:#fff;text-decoration:none;padding:3px 7px">0.1</a><a href="https://ipgx.github.io/one/" title="round 2: the previews and how they were made" style="color:#fff;text-decoration:none;padding:3px 7px">ONE</a></nav></body>
+</html>
